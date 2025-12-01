@@ -1,0 +1,66 @@
+table DimInvoice
+	lineageTag: 38092cf7-c9ed-4d41-99c5-d66ee50b15ef
+
+	column InvKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 21db4332-70a3-48b3-981e-229195c900b9
+		summarizeBy: none
+		sourceColumn: InvKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvNbrDisplay
+		dataType: int64
+		formatString: 0
+		lineageTag: 4273cc50-b51b-4bf7-a19c-34e6cb2480d4
+		summarizeBy: none
+		sourceColumn: InvNbrDisplay
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceServiceDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: aeb197bf-ef8a-4096-8425-4d1f8639df0d
+		summarizeBy: none
+		sourceColumn: InvoiceServiceDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column InvoiceStatus
+		dataType: string
+		lineageTag: dccc6414-3756-467b-b818-42f67d860554
+		summarizeBy: none
+		sourceColumn: InvoiceStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceSK
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e99d1b7-ad6d-4600-b345-4f51bccc011d
+		summarizeBy: none
+		sourceColumn: InvoiceSK
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimInvoice = m
+		mode: import
+		source =
+				let
+				    Source = _Source_AR_Activity,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"InvKey", "InvNbrDisplay", "InvoiceServiceDate", "InvoiceStatus"}),
+				    #"Added Index" = Table.AddIndexColumn(#"Removed Other Columns", "Index", 1, 1, Int64.Type),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Index",{{"Index", "InvoiceSK"}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Renamed Columns", {"InvoiceSK"}),
+				    #"Removed Duplicates1" = Table.Distinct(#"Removed Duplicates", {"InvKey"})
+				in
+				    #"Removed Duplicates1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

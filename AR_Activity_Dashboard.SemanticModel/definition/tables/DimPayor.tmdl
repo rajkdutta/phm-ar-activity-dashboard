@@ -1,0 +1,92 @@
+table DimPayor
+	lineageTag: c441ce59-40c8-41ca-a6ff-97dc25cdca3b
+
+	column PayorKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a0df745-89aa-4c25-b7fb-b84380cbd35b
+		summarizeBy: none
+		sourceColumn: PayorKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column InsName
+		dataType: string
+		lineageTag: 3dd58af5-486b-42d8-a0e3-70874cc128f9
+		summarizeBy: none
+		sourceColumn: InsName
+
+		annotation SummarizationSetBy = Automatic
+
+	column InsuranceGroup
+		dataType: string
+		lineageTag: b88e4820-d861-48f3-83bf-3a5198d5c961
+		summarizeBy: none
+		sourceColumn: InsuranceGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column PayorLevel
+		dataType: string
+		lineageTag: fe6d7c31-1f97-4108-a79e-fb1e19245e8b
+		summarizeBy: none
+		sourceColumn: PayorLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: c9130597-e6f6-45a9-aee6-7ada55642055
+		summarizeBy: none
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column PayorSK
+		dataType: int64
+		formatString: 0
+		lineageTag: d1264e98-033b-47af-abea-35f6218c37c1
+		summarizeBy: none
+		sourceColumn: PayorSK
+
+		annotation SummarizationSetBy = Automatic
+
+	column PayorCategory =
+			IF(
+			    DimPayor[InsName] = "[Patient]",
+			    "Patient Pay",
+			    IF(
+			        SEARCH("Medicare", DimPayor[InsName], 1, BLANK()) <> BLANK(),
+			        "Medicare",
+			        IF(
+			            SEARCH("Medicaid", DimPayor[InsName], 1, BLANK()) <> BLANK(),
+			            "Medicaid",
+			            "Commercial"
+			        )
+			    )
+			)
+		dataType: string
+		lineageTag: 1f33ccf6-a527-4511-87d7-4ea2e7e1ffda
+
+	column IsGovernmentPayor = DimPayor[PayorCategory] IN {"Medicare", "Medicaid"}
+		dataType: boolean
+		lineageTag: 5b0e10c5-4043-4c09-9b80-99af1b6b563e
+
+	partition DimPayor = m
+		mode: import
+		source =
+				let
+				    Source = _Source_AR_Activity,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"PayorKey", "InsName", "InsuranceGroup", "PayorLevel"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns", {"PayorKey"}),
+				    #"Added Index" = Table.AddIndexColumn(#"Removed Duplicates", "Index", 0, 1, Int64.Type),
+				    #"Added Index1" = Table.AddIndexColumn(#"Added Index", "Index.1", 1, 1, Int64.Type),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Index1",{{"Index.1", "PayorSK"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

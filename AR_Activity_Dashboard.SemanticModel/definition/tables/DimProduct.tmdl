@@ -1,0 +1,80 @@
+table DimProduct
+	lineageTag: eb289141-3630-456d-a3bb-c666dc87bd60
+
+	column HCPC
+		dataType: string
+		lineageTag: 64396e2d-f8e9-4f88-9bfe-1d9915cf77da
+		summarizeBy: none
+		sourceColumn: HCPC
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemGroup
+		dataType: string
+		lineageTag: 9ba94382-40b5-4d62-a7cd-7ee524eceeb4
+		summarizeBy: none
+		sourceColumn: ItemGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column TherapyType
+		dataType: string
+		lineageTag: 213cbed7-e975-4c92-901b-2138bd001afd
+		summarizeBy: none
+		sourceColumn: TherapyType
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemName
+		dataType: string
+		lineageTag: 7a684fbb-9ad2-4279-ae3f-5ad41a1e34f9
+		summarizeBy: none
+		sourceColumn: ItemName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemID
+		dataType: string
+		lineageTag: c3ca4745-e2e1-4c9d-936f-81f17f3c0de2
+		summarizeBy: none
+		sourceColumn: ItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductSK
+		dataType: int64
+		formatString: 0
+		lineageTag: 282797aa-ef99-4cb4-9b82-ec22386b245a
+		summarizeBy: none
+		sourceColumn: ProductSK
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsPerDiem =
+			IF(
+			    SEARCH("Per Diem", DimProduct[ItemGroup], 1, BLANK()) <> BLANK(),
+			    TRUE(),
+			    FALSE()
+			)
+		dataType: boolean
+		lineageTag: 97a11a98-f142-4ace-8c07-ccf1a8337351
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+				    Source = _Source_AR_Activity,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"HCPC", "ItemGroup", "TherapyType", "ItemName", "ItemID"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns", {"HCPC"}),
+				    #"Added Index" = Table.AddIndexColumn(#"Removed Duplicates", "Index", 1, 1, Int64.Type),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Index",{{"Index", "ProductSK"}}),
+				    #"Removed Duplicates1" = Table.Distinct(#"Renamed Columns", {"HCPC"}),
+				    #"Sorted Rows" = Table.Sort(#"Removed Duplicates1",{{"ItemID", Order.Ascending}}),
+				    #"Removed Duplicates2" = Table.Distinct(#"Sorted Rows", {"ItemID"})
+				in
+				    #"Removed Duplicates2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

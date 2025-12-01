@@ -1,0 +1,317 @@
+table _Measures
+	lineageTag: c92841f5-06cd-454a-b4ee-2602875e3bbe
+
+	measure 'Total Charges' = SUM(FactARTransactions[Charge])
+		formatString: $#,##0.00
+		displayFolder: Financial\Core
+		lineageTag: 2ad7da05-e81d-42e5-bcb0-79b8e1792194
+
+	measure 'Total Payments' = SUM(FactARTransactions[Payment])
+		formatString: $#,##0.00
+		displayFolder: Financial\Core
+		lineageTag: 40027673-14be-40d7-8f9b-47d784feab47
+
+	measure 'Total Allowable' = SUM(FactARTransactions[Allow])
+		formatString: $#,##0.00
+		displayFolder: Financial\Core
+		lineageTag: 14a87e39-063e-441b-8401-dada50529d94
+
+	measure 'Total Adjustments' = SUM(FactARTransactions[Adjust])
+		formatString: $#,##0.00
+		displayFolder: Financial\Core
+		lineageTag: 06804b77-bec7-4543-8cff-214ee60020b7
+
+	measure 'Total Write-Offs' = SUM(FactARTransactions[WriteOff])
+		formatString: $#,##0.00
+		displayFolder: Financial\Core
+		lineageTag: 0cc92c21-b85d-4e35-bf3f-70a22e7204e4
+
+	measure 'Total Refunds' = SUM(FactARTransactions[Refund])
+		formatString: $#,##0.00
+		displayFolder: Financial\Core
+		lineageTag: 7d3c7796-377c-4344-8d9e-1a51d24af886
+
+	measure 'Net Payment' = [Total Payments] - [Total Refunds]
+		formatString: $#,##0.00
+		displayFolder: Financial\Core
+		lineageTag: 6b6d5ed7-f831-4020-8c9d-e773299fceea
+
+	measure 'Total Tax' = SUM(FactARTransactions[Tax])
+		formatString: $#,##0.00
+		displayFolder: Financial\Core
+		lineageTag: 543d85f2-340c-4da8-a8f0-99eaa39dc2a3
+
+	measure 'Collection Rate %' = DIVIDE([Total Payments], [Total Charges], 0)
+		formatString: 0.00%
+		displayFolder: Financial\Collection
+		lineageTag: 661f31d7-aad0-4416-b1c7-53782530386f
+
+	measure 'Collection Rate vs Allowable %' = DIVIDE([Total Payments], [Total Allowable], 0)
+		formatString: 0.00%
+		displayFolder: Financial\Collection
+		lineageTag: 78851f0c-9560-44fd-8aab-f0fb65dab289
+
+	measure 'Write-off Rate %' = DIVIDE([Total Write-Offs], [Total Charges], 0)
+		formatString: 0.00%
+		displayFolder: Financial\Collection
+		lineageTag: 8381e820-73a1-4ef8-a0aa-77f5f2de0dfd
+
+	measure 'Adjustment Rate %' = DIVIDE([Total Adjustments], [Total Charges], 0)
+		formatString: 0.00%
+		displayFolder: Financial\Collection
+		lineageTag: d7839c49-2a16-458b-8f2d-00b10f7d72e9
+
+	measure 'Refund Rate %' = DIVIDE([Total Refunds], [Total Payments], 0)
+		formatString: 0.00%
+		displayFolder: Financial\Collection
+		lineageTag: 73d178b6-2f19-4113-9b5a-8bc761d6789e
+
+	measure 'Net Collection Rate %' = DIVIDE([Net Payment], [Total Charges], 0)
+		formatString: 0.00%
+		displayFolder: Financial\Collection
+		lineageTag: f6825e4d-b31d-4bf0-b3fa-08a54754d050
+
+	measure 'Total Denials' = CALCULATE([Total Charges], FactARTransactions[TransType] = "Denial")
+		formatString: $#,##0.00
+		displayFolder: Financial\Denials
+		lineageTag: e5199a6c-1bd8-48d5-957c-d48dd169dc01
+
+	measure 'Denial Rate %' = DIVIDE([Total Denials], [Total Charges], 0)
+		formatString: 0.00%
+		displayFolder: Financial\Denials
+		lineageTag: 06fbbf5b-0c35-43e0-b0f7-62503f6bf071
+
+	measure 'Denial Count' = CALCULATE(COUNTROWS(FactARTransactions), FactARTransactions[TransType] = "Denial")
+		formatString: #,##0
+		displayFolder: Financial\Denials
+		lineageTag: 62264b22-fac8-400f-bf14-477c6f6480a1
+
+	measure 'Average Denial Amount' = DIVIDE([Total Denials], [Denial Count], 0)
+		formatString: $#,##0.00
+		displayFolder: Financial\Denials
+		lineageTag: 4f5f620c-df95-45b4-8872-58014ab791d8
+
+	measure 'Outstanding AR' = CALCULATE([Total Charges] - [Total Payments], FactARTransactions[InvoiceStatus] = "Open")
+		formatString: $#,##0.00
+		displayFolder: AR\Outstanding
+		lineageTag: a97de213-4bfa-49cb-bf9b-1cac6e7a2191
+
+	measure 'Outstanding AR (All Statuses)' = [Total Charges] - [Total Payments]
+		formatString: $#,##0.00
+		displayFolder: AR\Outstanding
+		lineageTag: f6f6eebd-4cab-43d3-ad29-1aa5f9416897
+
+	measure 'Average Days in AR' = AVERAGEX(FILTER(FactARTransactions, FactARTransactions[ARAgingDays] <> BLANK()), FactARTransactions[ARAgingDays])
+		formatString: 0
+		displayFolder: AR\Outstanding
+		lineageTag: 3b14e71b-a42b-4d92-8f27-62abb9fe602c
+
+	measure 'Days Sales Outstanding (DSO)' = VAR AvgDailyCharges = DIVIDE([Total Charges], COUNTROWS(VALUES(DimDate[Date])), 0) RETURN DIVIDE([Outstanding AR], AvgDailyCharges, 0)
+		formatString: 0
+		displayFolder: AR\Outstanding
+		lineageTag: 9eb700de-6795-46a9-afc8-aa943373d9bc
+
+	measure 'AR Over 90 Days' = CALCULATE([Outstanding AR], FactARTransactions[ARAgingBucket] IN {"91-120 Days", "120+ Days"})
+		formatString: $#,##0.00
+		displayFolder: AR\Outstanding
+		lineageTag: b6926d8a-d780-46d0-9467-c1ce5a45860a
+
+	measure 'AR Over 90 Days %' = DIVIDE([AR Over 90 Days], [Outstanding AR], 0)
+		formatString: 0.00%
+		displayFolder: AR\Outstanding
+		lineageTag: 966d2afb-4f77-48af-83b6-e24f939e2562
+
+	measure 'Total Invoices' = DISTINCTCOUNT(FactARTransactions[InvKey])
+		formatString: #,##0
+		displayFolder: Invoice
+		lineageTag: e38d880e-b8a2-4767-9ae5-166d112ae55c
+
+	measure 'Average Invoice Amount' = DIVIDE([Total Charges], [Total Invoices], 0)
+		formatString: $#,##0.00
+		displayFolder: Invoice
+		lineageTag: 1f5cbcee-c712-433e-a125-7eda304c6dc2
+
+	measure 'Open Invoice Count' = CALCULATE([Total Invoices], FactARTransactions[InvoiceStatus] = "Open")
+		formatString: #,##0
+		displayFolder: Invoice
+		lineageTag: 4f98ee47-25fa-4e3e-b52b-dfeb05dbb6c0
+
+	measure 'Closed Invoice Count' = CALCULATE([Total Invoices], FactARTransactions[InvoiceStatus] = "Closed")
+		formatString: #,##0
+		displayFolder: Invoice
+		lineageTag: 567d9d56-6566-43ac-8620-0aba7cdcee4c
+
+	measure 'Open Invoice Value' = CALCULATE([Total Charges] - [Total Payments], FactARTransactions[InvoiceStatus] = "Open")
+		formatString: $#,##0.00
+		displayFolder: Invoice
+		lineageTag: e96bca74-03e2-475b-bd7c-389c53f65dfc
+
+	measure 'Invoice Closure Rate %' = DIVIDE([Closed Invoice Count], [Total Invoices], 0)
+		formatString: 0.00%
+		displayFolder: Invoice
+		lineageTag: 3db98945-c91e-47fb-b955-d852ecb8f40e
+
+	measure 'Active Patients' = DISTINCTCOUNT(FactARTransactions[PtKey])
+		formatString: #,##0
+		displayFolder: Patient
+		lineageTag: 656f273d-80a1-47fc-9f6c-a180366ce864
+
+	measure 'Revenue Per Patient' = DIVIDE([Total Payments], [Active Patients], 0)
+		formatString: $#,##0.00
+		displayFolder: Patient
+		lineageTag: 5445e044-9cec-4173-a39a-2e61b9ff1ae1
+
+	measure 'Average Charge Per Patient' = DIVIDE([Total Charges], [Active Patients], 0)
+		formatString: $#,##0.00
+		displayFolder: Patient
+		lineageTag: f1f93e68-47cc-4048-ad79-71d088a8cce8
+
+	measure 'Patients with Outstanding Balance' = CALCULATE(DISTINCTCOUNT(FactARTransactions[PtKey]), FactARTransactions[InvoiceStatus] = "Open")
+		formatString: #,##0
+		displayFolder: Patient
+		lineageTag: fba7ac06-11c1-43ea-a215-0a5606dc879e
+
+	measure 'Total Charges WTD' = CALCULATE([Total Charges], DimDate[IsWTD] = TRUE)
+		formatString: $#,##0.00
+		displayFolder: Time Intelligence\Period-to-Date
+		lineageTag: aff183e1-a91b-411f-b4a4-7dd0b7d8629f
+
+	measure 'Total Charges MTD' = TOTALMTD([Total Charges], DimDate[Date])
+		formatString: $#,##0.00
+		displayFolder: Time Intelligence\Period-to-Date
+		lineageTag: fa8fab09-880e-429d-a2c3-5812f7c99bf7
+
+	measure 'Total Charges QTD' = TOTALQTD([Total Charges], DimDate[Date])
+		formatString: $#,##0.00
+		displayFolder: Time Intelligence\Period-to-Date
+		lineageTag: b25a9e21-8fb1-4ecd-8ece-96d28b04d75d
+
+	measure 'Total Charges YTD' = TOTALYTD([Total Charges], DimDate[Date])
+		formatString: $#,##0.00
+		displayFolder: Time Intelligence\Period-to-Date
+		lineageTag: e4e25492-85dd-4e86-baea-2e3cd22b2860
+
+	measure 'Total Payments WTD' = CALCULATE([Total Payments], DimDate[IsWTD] = TRUE)
+		formatString: $#,##0.00
+		displayFolder: Time Intelligence\Period-to-Date
+		lineageTag: ff607bc2-cd28-4f85-8e24-7b63f6aded0f
+
+	measure 'Total Payments MTD' = TOTALMTD([Total Payments], DimDate[Date])
+		formatString: $#,##0.00
+		displayFolder: Time Intelligence\Period-to-Date
+		lineageTag: 53517f3d-21a2-4ebe-8686-ae2fcb422f3e
+
+	measure 'Total Payments QTD' = TOTALQTD([Total Payments], DimDate[Date])
+		formatString: $#,##0.00
+		displayFolder: Time Intelligence\Period-to-Date
+		lineageTag: 06d911f9-6c11-498a-9345-bdf86eacae97
+
+	measure 'Total Payments YTD' = TOTALYTD([Total Payments], DimDate[Date])
+		formatString: $#,##0.00
+		displayFolder: Time Intelligence\Period-to-Date
+		lineageTag: 89085c46-779d-4776-84b4-e55dd47d1381
+
+	measure 'Total Payments WoW' = CALCULATE([Total Payments], DATEADD(DimDate[Date], -7, DAY))
+		formatString: $#,##0.00
+		displayFolder: Time Intelligence\Week Comparisons
+		lineageTag: 0d6761c8-c17a-45bd-b182-f4b6910de563
+
+	measure 'Total Payments WoW Growth %' = VAR CurrentWeek = [Total Payments] VAR LastWeek = [Total Payments WoW] RETURN DIVIDE(CurrentWeek - LastWeek, LastWeek, 0)
+		formatString: 0.00%
+		displayFolder: Time Intelligence\Week Comparisons
+		lineageTag: 77404ffd-c740-45d7-8e5e-0b8757e8b0e2
+
+	measure 'Total Payments MoM' = CALCULATE([Total Payments], DATEADD(DimDate[Date], -1, MONTH))
+		formatString: $#,##0.00
+		displayFolder: Time Intelligence\Month Comparisons
+		lineageTag: 6380bdb4-6106-474e-a359-bd73d020942f
+
+	measure 'Total Payments MoM Growth %' = VAR CurrentMonth = [Total Payments] VAR LastMonth = [Total Payments MoM] RETURN DIVIDE(CurrentMonth - LastMonth, LastMonth, 0)
+		formatString: 0.00%
+		displayFolder: Time Intelligence\Month Comparisons
+		lineageTag: 8c8fab43-61c6-42e3-b25c-3e32287c401f
+
+	measure 'Total Payments QoQ' = CALCULATE([Total Payments], DATEADD(DimDate[Date], -1, QUARTER))
+		formatString: $#,##0.00
+		displayFolder: Time Intelligence\Quarter Comparisons
+		lineageTag: 2b381cb4-737f-450d-a645-3acf9c440e38
+
+	measure 'Total Payments QoQ Growth %' = VAR CurrentQ = [Total Payments] VAR LastQ = [Total Payments QoQ] RETURN DIVIDE(CurrentQ - LastQ, LastQ, 0)
+		formatString: 0.00%
+		displayFolder: Time Intelligence\Quarter Comparisons
+		lineageTag: 6329014d-6fa1-40d5-82d7-65ea9f77b90d
+
+	measure 'Total Payments YoY' = CALCULATE([Total Payments], SAMEPERIODLASTYEAR(DimDate[Date]))
+		formatString: $#,##0.00
+		displayFolder: Time Intelligence\Year Comparisons
+		lineageTag: 895c4262-af0d-4d3d-a8c2-3dbbc94de598
+
+	measure 'Total Payments YoY Growth %' = VAR CurrentYear = [Total Payments] VAR LastYear = [Total Payments YoY] RETURN DIVIDE(CurrentYear - LastYear, LastYear, 0)
+		formatString: 0.00%
+		displayFolder: Time Intelligence\Year Comparisons
+		lineageTag: 7f292336-edcf-4f8a-be89-057239d26530
+
+	measure 'Rolling 3 Month Payments' = CALCULATE([Total Payments], DATESINPERIOD(DimDate[Date], LASTDATE(DimDate[Date]), -3, MONTH))
+		formatString: $#,##0.00
+		displayFolder: Time Intelligence\Rolling Periods
+		lineageTag: 593eb476-1acf-46ed-b84e-73647aeef4be
+
+	measure 'Rolling 6 Month Payments' = CALCULATE([Total Payments], DATESINPERIOD(DimDate[Date], LASTDATE(DimDate[Date]), -6, MONTH))
+		formatString: $#,##0.00
+		displayFolder: Time Intelligence\Rolling Periods
+		lineageTag: 7dc0b557-fe1b-4fc8-b5f4-1642554df48e
+
+	measure 'Rolling 12 Month Payments' = CALCULATE([Total Payments], DATESINPERIOD(DimDate[Date], LASTDATE(DimDate[Date]), -12, MONTH))
+		formatString: $#,##0.00
+		displayFolder: Time Intelligence\Rolling Periods
+		lineageTag: a8b520c7-6537-4d54-bc90-c8eb830419c1
+
+	measure 'Payor Count' = DISTINCTCOUNT(DimPayor[PayorKey])
+		formatString: #,##0
+		displayFolder: Payor
+		lineageTag: b58a3c2b-ccb7-4032-a21d-7741620d2a9c
+
+	measure 'Government Payor Charges' = CALCULATE([Total Charges], DimPayor[IsGovernmentPayor] = TRUE)
+		formatString: $#,##0.00
+		displayFolder: Payor
+		lineageTag: 2403c70b-8080-4cfb-ad26-e7caa253a423
+
+	measure 'Commercial Payor Charges' = CALCULATE([Total Charges], DimPayor[PayorCategory] = "Commercial")
+		formatString: $#,##0.00
+		displayFolder: Payor
+		lineageTag: 9eab339b-400d-40a1-9f3c-79e7fb2d0ff1
+
+	measure 'IDPN Revenue' = CALCULATE([Total Payments], DimProduct[TherapyType] = "IDPN")
+		formatString: $#,##0.00
+		displayFolder: Therapy
+		lineageTag: 56fed104-994b-4330-8fbd-f44d30ac3dc9
+
+	measure 'TPN Revenue' = CALCULATE([Total Payments], DimProduct[TherapyType] = "TPN")
+		formatString: $#,##0.00
+		displayFolder: Therapy
+		lineageTag: 390bdb77-2c12-44ee-8724-94e521ca3659
+
+	measure 'Per Diem Revenue' = CALCULATE([Total Payments], DimProduct[IsPerDiem] = TRUE)
+		formatString: $#,##0.00
+		displayFolder: Therapy
+		lineageTag: 50b8f0d7-cd5d-4049-bdc0-32100dc292ed
+
+	measure 'Transaction Count' = COUNTROWS(FactARTransactions)
+		formatString: #,##0
+		displayFolder: Counts
+		lineageTag: 79d18af0-b508-479b-93c1-6171001a79ce
+
+	measure 'Payment Transaction Count' = CALCULATE(COUNTROWS(FactARTransactions), FactARTransactions[TransType] IN {"Payment", "Applied Payment"})
+		formatString: #,##0
+		displayFolder: Counts
+		lineageTag: f60a3c97-3194-49ca-9063-aa529255b5e8
+
+	column X
+		lineageTag: f33a53b1-4c35-4fa7-aec4-4658623c03c6
+		isNameInferred
+		sourceColumn: [X]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("X", 1)
+

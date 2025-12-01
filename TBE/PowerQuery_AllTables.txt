@@ -1,0 +1,329 @@
+/* ============================================================================
+   POWER QUERY M CODE COLLECTION - AR Activity Data Model
+   ============================================================================
+   Copy each section into Power Query Advanced Editor
+   File Path: C:\Users\rajkd\PB\PHM\AR_Activity_by_Payor.xlsx
+   ============================================================================ */
+
+// ============================================================================
+// SOURCE TABLE: _Source_AR_Activity (Disable Load to Report)
+// ============================================================================
+let
+    Source = Excel.Workbook(File.Contents("C:\Users\rajkd\PB\PHM\AR_Activity_by_Payor.xlsx"), null, true),
+    Sheet = Source{[Name="AR Activity by Payor"]}[Data],
+    PromotedHeaders = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{
+        {"PtKey", Int64.Type}, 
+        {"PayorKey", Int64.Type}, 
+        {"InsName", type text}, 
+        {"InvKey", Int64.Type}, 
+        {"InvNbrDisplay", Int64.Type}, 
+        {"ItemID", type text}, 
+        {"PmtDt", type datetime}, 
+        {"TransType", type text}, 
+        {"BillPd", type number}, 
+        {"Charge", type number}, 
+        {"Allow", type number}, 
+        {"Tax", type number}, 
+        {"WA", type number}, 
+        {"AA", type number}, 
+        {"Adjust", type number}, 
+        {"WriteOff", type number}, 
+        {"Refund", type number}, 
+        {"Payment", type number}, 
+        {"TOTAL PAYMENT", type number},
+        {"InvoiceCreateDate", type datetime},
+        {"InvoiceServiceDate", type datetime},
+        {"InvoiceStatus", type text},
+        {"PaymentDate", type datetime},
+        {"PaymentPostedDate", type datetime}
+    })
+in
+    ChangedType
+
+/* IMPORTANT: After creating this query:
+   1. Right-click the query in the Queries pane
+   2. Uncheck "Enable load"
+   3. This prevents duplicate data loading
+*/
+
+// ============================================================================
+// DIMDATE: Calendar Table
+// ============================================================================
+let
+    StartDate = #date(2020, 1, 1),
+    EndDate = #date(2026, 12, 31),
+    NumberOfDays = Duration.Days(EndDate - StartDate) + 1,
+    DateList = List.Dates(StartDate, NumberOfDays, #duration(1, 0, 0, 0)),
+    TableFromList = Table.FromList(DateList, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+    ChangedType = Table.TransformColumnTypes(TableFromList,{{"Column1", type date}}),
+    RenamedColumns = Table.RenameColumns(ChangedType,{{"Column1", "Date"}}),
+    
+    // Add DateKey
+    InsertDateKey = Table.AddColumn(RenamedColumns, "DateKey", 
+        each Number.From(Date.ToText([Date], "yyyyMMdd")), Int64.Type),
+    
+    // Add Year
+    InsertYear = Table.AddColumn(InsertDateKey, "Year", 
+        each Date.Year([Date]), Int64.Type),
+    
+    // Add Quarter
+    InsertQuarter = Table.AddColumn(InsertYear, "Quarter", 
+        each Date.QuarterOfYear([Date]), Int64.Type),
+    InsertQuarterName = Table.AddColumn(InsertQuarter, "QuarterName", 
+        each "Q" & Text.From([Quarter]), type text),
+    
+    // Add Month
+    InsertMonth = Table.AddColumn(InsertQuarterName, "Month", 
+        each Date.Month([Date]), Int64.Type),
+    InsertMonthName = Table.AddColumn(InsertMonth, "MonthName", 
+        each Date.MonthName([Date]), type text),
+    InsertMonthShort = Table.AddColumn(InsertMonthName, "MonthShort", 
+        each Date.ToText([Date], "MMM"), type text),
+    InsertMonthYear = Table.AddColumn(InsertMonthShort, "MonthYear", 
+        each Date.ToText([Date], "MMM yyyy"), type text),
+    
+    // Add Week
+    InsertWeekNum = Table.AddColumn(InsertMonthYear, "WeekNum", 
+        each Date.WeekOfYear([Date]), Int64.Type),
+    
+    // Add Day of Week
+    InsertDayOfWeek = Table.AddColumn(InsertWeekNum, "DayOfWeek", 
+        each Date.DayOfWeek([Date], Day.Monday) + 1, Int64.Type),
+    InsertDayOfWeekName = Table.AddColumn(InsertDayOfWeek, "DayOfWeekName", 
+        each Date.DayOfWeekName([Date]), type text),
+    InsertDayOfMonth = Table.AddColumn(InsertDayOfWeekName, "DayOfMonth", 
+        each Date.Day([Date]), Int64.Type),
+    
+    // Add IsWeekday
+    InsertIsWeekday = Table.AddColumn(InsertDayOfMonth, "IsWeekday", 
+        each [DayOfWeek] <= 5, type logical),
+    
+    // Add Fiscal Year (assuming July 1 start)
+    InsertFiscalYear = Table.AddColumn(InsertIsWeekday, "FiscalYear", 
+        each if [Month] >= 7 then [Year] + 1 else [Year], Int64.Type),
+    
+    // Add Fiscal Quarter
+    InsertFiscalQuarter = Table.AddColumn(InsertFiscalYear, "FiscalQuarter", 
+        each if [Month] >= 7 
+             then Number.RoundUp(([Month] - 6) / 3, 0)
+             else Number.RoundUp(([Month] + 6) / 3, 0), Int64.Type)
+in
+    InsertFiscalQuarter
+
+// ============================================================================
+// DIMPAYOR: Payor Dimension
+// ============================================================================
+let
+    Source = _Source_AR_Activity,
+    SelectColumns = Table.SelectColumns(Source,{
+        "PayorKey", "InsName", "InsuranceGroup", "PayorLevel"
+    }),
+    RemoveDuplicates = Table.Distinct(SelectColumns),
+    AddIndex = Table.AddIndexColumn(RemoveDuplicates, "PayorSK", 1, 1, Int64.Type),
+    
+    // Replace nulls
+    ReplaceNullInsName = Table.ReplaceValue(AddIndex, null, "Unknown", 
+        Replacer.ReplaceValue, {"InsName"}),
+    ReplaceNullInsGroup = Table.ReplaceValue(ReplaceNullInsName, null, "Unknown", 
+        Replacer.ReplaceValue, {"InsuranceGroup"}),
+    ReplaceNullPayorLevel = Table.ReplaceValue(ReplaceNullInsGroup, null, "Unknown", 
+        Replacer.ReplaceValue, {"PayorLevel"}),
+    
+    // Add PayorCategory
+    AddPayorCategory = Table.AddColumn(ReplaceNullPayorLevel, "PayorCategory", 
+        each if [InsName] = "[Patient]" then "Patient Pay"
+             else if Text.Contains(Text.Upper([InsName]), "MEDICARE") then "Medicare"
+             else if Text.Contains(Text.Upper([InsName]), "MEDICAID") then "Medicaid"
+             else "Commercial", type text),
+    
+    // Add IsGovernmentPayor
+    AddIsGovtPayor = Table.AddColumn(AddPayorCategory, "IsGovernmentPayor",
+        each [PayorCategory] = "Medicare" or [PayorCategory] = "Medicaid", type logical),
+    
+    // Reorder columns
+    ReorderColumns = Table.ReorderColumns(AddIsGovtPayor, {
+        "PayorSK", "PayorKey", "InsName", "InsuranceGroup", 
+        "PayorLevel", "PayorCategory", "IsGovernmentPayor"
+    })
+in
+    ReorderColumns
+
+// ============================================================================
+// DIMPRODUCT: Product/Item Dimension
+// ============================================================================
+let
+    Source = _Source_AR_Activity,
+    SelectColumns = Table.SelectColumns(Source,{
+        "ItemID", "ItemName", "ItemDescription", "ItemGroup", 
+        "TherapyName", "TherapyType", "HCPC", "Manufacturer"
+    }),
+    RemoveDuplicates = Table.Distinct(SelectColumns),
+    AddIndex = Table.AddIndexColumn(RemoveDuplicates, "ProductSK", 1, 1, Int64.Type),
+    
+    // Replace nulls
+    ReplaceNullItemName = Table.ReplaceValue(AddIndex, null, "Unknown", 
+        Replacer.ReplaceValue, {"ItemName"}),
+    ReplaceNullItemDesc = Table.ReplaceValue(ReplaceNullItemName, null, "", 
+        Replacer.ReplaceValue, {"ItemDescription"}),
+    ReplaceNullTherapyType = Table.ReplaceValue(ReplaceNullItemDesc, null, "Unknown", 
+        Replacer.ReplaceValue, {"TherapyType"}),
+    ReplaceNullItemGroup = Table.ReplaceValue(ReplaceNullTherapyType, null, "Unknown", 
+        Replacer.ReplaceValue, {"ItemGroup"}),
+    ReplaceNullHCPC = Table.ReplaceValue(ReplaceNullItemGroup, null, "", 
+        Replacer.ReplaceValue, {"HCPC"}),
+    ReplaceNullMfg = Table.ReplaceValue(ReplaceNullHCPC, null, "Unknown", 
+        Replacer.ReplaceValue, {"Manufacturer"}),
+    
+    // Add IsPerDiem flag
+    AddIsPerDiem = Table.AddColumn(ReplaceNullMfg, "IsPerDiem",
+        each [ItemGroup] = "Per Diem", type logical),
+    
+    // Reorder columns
+    ReorderColumns = Table.ReorderColumns(AddIsPerDiem, {
+        "ProductSK", "ItemID", "ItemName", "ItemDescription", "ItemGroup",
+        "TherapyName", "TherapyType", "HCPC", "Manufacturer", "IsPerDiem"
+    })
+in
+    ReorderColumns
+
+// ============================================================================
+// DIMPATIENT: Patient Dimension
+// ============================================================================
+let
+    Source = _Source_AR_Activity,
+    SelectColumns = Table.SelectColumns(Source,{
+        "PtKey", "PtID", "City", "StateName", "Zip", "DeliveryCounty"
+    }),
+    RemoveDuplicates = Table.Distinct(SelectColumns),
+    AddIndex = Table.AddIndexColumn(RemoveDuplicates, "PatientSK", 1, 1, Int64.Type),
+    
+    // Replace nulls
+    ReplaceNullCity = Table.ReplaceValue(AddIndex, null, "Unknown", 
+        Replacer.ReplaceValue, {"City"}),
+    ReplaceNullState = Table.ReplaceValue(ReplaceNullCity, null, "Unknown", 
+        Replacer.ReplaceValue, {"StateName"}),
+    ReplaceNullCounty = Table.ReplaceValue(ReplaceNullState, null, "Unknown", 
+        Replacer.ReplaceValue, {"DeliveryCounty"}),
+    
+    // Convert Zip to Text
+    ChangeZipType = Table.TransformColumnTypes(ReplaceNullCounty, {{"Zip", type text}}),
+    
+    // Reorder columns
+    ReorderColumns = Table.ReorderColumns(ChangeZipType, {
+        "PatientSK", "PtKey", "PtID", "City", "StateName", "Zip", "DeliveryCounty"
+    })
+in
+    ReorderColumns
+
+// ============================================================================
+// DIMINVOICE: Invoice Header Dimension
+// ============================================================================
+let
+    Source = _Source_AR_Activity,
+    SelectColumns = Table.SelectColumns(Source,{
+        "InvKey", "InvNbrDisplay", "InvoiceStatus", "SaleType",
+        "InvoiceCreateDate", "InvoiceOpenDate", "InvoiceServiceDate"
+    }),
+    RemoveDuplicates = Table.Distinct(SelectColumns),
+    AddIndex = Table.AddIndexColumn(RemoveDuplicates, "InvoiceSK", 1, 1, Int64.Type),
+    
+    // Add CreateDateKey
+    AddCreateDateKey = Table.AddColumn(AddIndex, "CreateDateKey",
+        each if [InvoiceCreateDate] <> null 
+        then Number.From(Date.ToText(Date.From([InvoiceCreateDate]), "yyyyMMdd"))
+        else null, Int64.Type),
+    
+    // Add ServiceDateKey
+    AddServiceDateKey = Table.AddColumn(AddCreateDateKey, "ServiceDateKey",
+        each if [InvoiceServiceDate] <> null
+        then Number.From(Date.ToText(Date.From([InvoiceServiceDate]), "yyyyMMdd"))
+        else null, Int64.Type),
+    
+    // Reorder columns
+    ReorderColumns = Table.ReorderColumns(AddServiceDateKey, {
+        "InvoiceSK", "InvKey", "InvNbrDisplay", "InvoiceStatus", "SaleType",
+        "InvoiceCreateDate", "InvoiceOpenDate", "InvoiceServiceDate",
+        "CreateDateKey", "ServiceDateKey"
+    })
+in
+    ReorderColumns
+
+// ============================================================================
+// FACTARTRANSACTIONS: Main Fact Table
+// ============================================================================
+let
+    Source = _Source_AR_Activity,
+    
+    // Add PaymentDateKey
+    AddPaymentDateKey = Table.AddColumn(Source, "PaymentDateKey",
+        each if [PmtDt] <> null 
+        then Number.From(Date.ToText(Date.From([PmtDt]), "yyyyMMdd"))
+        else null, Int64.Type),
+    
+    // Add ServiceDateKey
+    AddServiceDateKey = Table.AddColumn(AddPaymentDateKey, "ServiceDateKey",
+        each if [InvoiceServiceDate] <> null
+        then Number.From(Date.ToText(Date.From([InvoiceServiceDate]), "yyyyMMdd"))
+        else null, Int64.Type),
+    
+    // Add PostedDateKey
+    AddPostedDateKey = Table.AddColumn(AddServiceDateKey, "PostedDateKey",
+        each if [PaymentPostedDate] <> null
+        then Number.From(Date.ToText(Date.From([PaymentPostedDate]), "yyyyMMdd"))
+        else null, Int64.Type),
+    
+    // Replace nulls in financial columns with 0
+    ReplaceNullsCharge = Table.ReplaceValue(AddPostedDateKey, null, 0, 
+        Replacer.ReplaceValue, {"Charge"}),
+    ReplaceNullsAllow = Table.ReplaceValue(ReplaceNullsCharge, null, 0, 
+        Replacer.ReplaceValue, {"Allow"}),
+    ReplaceNullsPayment = Table.ReplaceValue(ReplaceNullsAllow, null, 0, 
+        Replacer.ReplaceValue, {"Payment"}),
+    ReplaceNullsAdjust = Table.ReplaceValue(ReplaceNullsPayment, null, 0, 
+        Replacer.ReplaceValue, {"Adjust"}),
+    ReplaceNullsWriteOff = Table.ReplaceValue(ReplaceNullsAdjust, null, 0, 
+        Replacer.ReplaceValue, {"WriteOff"}),
+    ReplaceNullsRefund = Table.ReplaceValue(ReplaceNullsWriteOff, null, 0, 
+        Replacer.ReplaceValue, {"Refund"}),
+    ReplaceNullsTax = Table.ReplaceValue(ReplaceNullsRefund, null, 0, 
+        Replacer.ReplaceValue, {"Tax"}),
+    
+    // Add NetPayment calculated column
+    AddNetPayment = Table.AddColumn(ReplaceNullsTax, "NetPayment",
+        each [Payment] - [Refund], type number),
+    
+    // Add AR Aging Days
+    AddARAgingDays = Table.AddColumn(AddNetPayment, "ARAgingDays",
+        each if [PaymentDate] <> null and [InvoiceServiceDate] <> null
+        then Duration.Days([PaymentDate] - [InvoiceServiceDate])
+        else if [InvoiceStatus] = "Open" and [InvoiceServiceDate] <> null
+        then Duration.Days(DateTime.LocalNow() - [InvoiceServiceDate])
+        else null, Int64.Type),
+    
+    // Add AR Aging Bucket
+    AddARAgingBucket = Table.AddColumn(AddARAgingDays, "ARAgingBucket",
+        each if [ARAgingDays] = null then "N/A"
+        else if [ARAgingDays] <= 30 then "0-30 Days"
+        else if [ARAgingDays] <= 60 then "31-60 Days"
+        else if [ARAgingDays] <= 90 then "61-90 Days"
+        else if [ARAgingDays] <= 120 then "91-120 Days"
+        else "120+ Days", type text)
+in
+    AddARAgingBucket
+
+/* ============================================================================
+   DEPLOYMENT INSTRUCTIONS:
+   
+   1. Create a new Power BI file
+   2. Get Data > Blank Query (repeat 7 times for each table)
+   3. For each query:
+      - Open Advanced Editor
+      - Copy the corresponding M code above
+      - Update file path if needed
+      - Click Done
+   4. Right-click _Source_AR_Activity > Uncheck "Enable load"
+   5. Close & Apply
+   6. Create relationships in Model view
+   
+   ============================================================================ */

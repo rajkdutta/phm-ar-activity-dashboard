@@ -1,0 +1,21 @@
+# Power BI project local cache/settings
+*.abf
+*.pbix
+*.pbit
+*.tmp
+*.pbip.cache
+
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+**/.pbi/editorSettings.json
+
+# Office files & big binaries (optional – comment out if you want them in Git)
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.docx
+*.zip
+
+# VS Code
+.vscode/

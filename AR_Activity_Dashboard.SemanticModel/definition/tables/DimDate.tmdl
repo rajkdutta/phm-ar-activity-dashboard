@@ -1,0 +1,882 @@
+table DimDate
+	lineageTag: 8a52d03b-2ca1-479c-a8a6-a577009ccc73
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 75a8141e-3f10-4567-a4c3-acced2f09309
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DateIndex
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b93769a0-2b7a-4b7a-a2ce-1b0450f35bf7
+		summarizeBy: sum
+		sourceColumn: DateIndex
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c3fef3f2-2c08-4fde-b0b1-acfa7ff7d57e
+		summarizeBy: count
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		displayFolder: Year
+		lineageTag: 203d8bd4-1817-4ab0-b025-ba5c57f21efd
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearName
+		dataType: string
+		displayFolder: Year
+		lineageTag: 08f17c6a-9eb5-4405-b8f2-7378e272d075
+		summarizeBy: none
+		sourceColumn: YearName
+		sortByColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearIndex
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Year
+		lineageTag: f1744878-dc5c-4334-b69a-f89bac0ecaa7
+		summarizeBy: sum
+		sourceColumn: YearIndex
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarterNum
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fa297ec7-ffa2-4657-a4e5-237790ca410f
+		summarizeBy: sum
+		sourceColumn: QuarterNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarterName
+		dataType: string
+		displayFolder: Quarter
+		lineageTag: 7e93571b-9692-4ea9-a27b-fa4864bb9097
+		summarizeBy: none
+		sourceColumn: QuarterName
+		sortByColumn: QuarterNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearQuarter
+		dataType: string
+		displayFolder: Quarter
+		lineageTag: 3a175cdc-c79e-402b-8e76-475863b126f9
+		summarizeBy: none
+		sourceColumn: YearQuarter
+		sortByColumn: YearQuarterSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearQuarterSort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f75d26e0-29b8-48fe-b21c-7a1d0c77d023
+		summarizeBy: sum
+		sourceColumn: YearQuarterSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarterIndex
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Quarter
+		lineageTag: 4024433b-711e-49eb-9f4e-2da79f5c8579
+		summarizeBy: sum
+		sourceColumn: QuarterIndex
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNum
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2db8d15d-8a7c-4ae7-a310-fd0524422264
+		summarizeBy: sum
+		sourceColumn: MonthNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		displayFolder: Month
+		lineageTag: a2def379-b791-4133-a2fc-5b1598c937bf
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: MonthNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthShort
+		dataType: string
+		displayFolder: Month
+		lineageTag: 58ad895d-a58a-4157-8033-2267c4b766c1
+		summarizeBy: none
+		sourceColumn: MonthShort
+		sortByColumn: MonthNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth
+		dataType: string
+		displayFolder: Month
+		lineageTag: fc656126-cf36-4030-ad8e-f39ffa6a56c9
+		summarizeBy: none
+		sourceColumn: YearMonth
+		sortByColumn: YearMonthSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonthName
+		dataType: string
+		displayFolder: Month
+		lineageTag: 75fe9484-b3d3-4d8e-a33f-0cbd2cf206ea
+		summarizeBy: none
+		sourceColumn: YearMonthName
+		sortByColumn: YearMonthSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonthSort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ab3d210b-153c-452b-b71c-3962df483329
+		summarizeBy: sum
+		sourceColumn: YearMonthSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthIndex
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Month
+		lineageTag: 5e694d34-ff22-41d7-b028-f480326d8427
+		summarizeBy: sum
+		sourceColumn: MonthIndex
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekNumInYear
+		dataType: int64
+		formatString: 0
+		displayFolder: Week
+		lineageTag: 88a333b9-3239-4e9d-aef7-c1af43e929f2
+		summarizeBy: sum
+		sourceColumn: WeekNumInYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekStartDate
+		dataType: dateTime
+		formatString: Long Date
+		displayFolder: Week
+		lineageTag: 768aa50e-b8e1-4278-8523-e4a258bd43ab
+		summarizeBy: none
+		sourceColumn: WeekStartDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column WeekEndDate
+		dataType: dateTime
+		formatString: Long Date
+		displayFolder: Week
+		lineageTag: 35985d98-a11d-44c7-8ab3-ee314fb4260c
+		summarizeBy: none
+		sourceColumn: WeekEndDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column WeekKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e35f75ee-45bd-4a9d-833b-cb4d85696645
+		summarizeBy: count
+		sourceColumn: WeekKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearWeek
+		dataType: string
+		displayFolder: Week
+		lineageTag: 3512a220-fb2a-484d-9db2-288f481aac30
+		summarizeBy: none
+		sourceColumn: YearWeek
+		sortByColumn: YearWeekSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearWeekSort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7fc4ac91-e816-48c0-8885-492d16d961cc
+		summarizeBy: sum
+		sourceColumn: YearWeekSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekIndex
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Week
+		lineageTag: f4c386e6-f6be-4392-88e5-d6ee5cc8b560
+		summarizeBy: sum
+		sourceColumn: WeekIndex
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeek
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7faf314e-a45d-46cb-bbd3-9739a76c5441
+		summarizeBy: sum
+		sourceColumn: DayOfWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeekName
+		dataType: string
+		displayFolder: Day
+		lineageTag: 49f0a80b-5db2-411c-9732-a12d144fb2b9
+		summarizeBy: none
+		sourceColumn: DayOfWeekName
+		sortByColumn: DayOfWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeekShort
+		dataType: string
+		displayFolder: Day
+		lineageTag: b00ddccd-651b-49c6-b4fb-280183cd9e6e
+		summarizeBy: none
+		sourceColumn: DayOfWeekShort
+		sortByColumn: DayOfWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfMonth
+		dataType: int64
+		formatString: 0
+		displayFolder: Day
+		lineageTag: 2b80b13e-c970-4718-a040-894eef92e996
+		summarizeBy: sum
+		sourceColumn: DayOfMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfYear
+		dataType: int64
+		formatString: 0
+		displayFolder: Day
+		lineageTag: bb2d3d5e-2a66-4853-8005-6d88689f48e9
+		summarizeBy: sum
+		sourceColumn: DayOfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWeekday
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: Day\Flags
+		lineageTag: 1e873c5e-7726-464e-964e-3650c6c75ede
+		summarizeBy: none
+		sourceColumn: IsWeekday
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWeekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: Day\Flags
+		lineageTag: 52b8e642-0cac-47d9-b7e1-ad67c350891a
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		displayFolder: Fiscal
+		lineageTag: 1bc84da9-1b18-412e-a548-2580b660bd44
+		summarizeBy: sum
+		sourceColumn: FiscalYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalYearName
+		dataType: string
+		displayFolder: Fiscal
+		lineageTag: 285d2ad6-dba1-4d96-87d0-0292984d4902
+		summarizeBy: none
+		sourceColumn: FiscalYearName
+		sortByColumn: FiscalYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalYearIndex
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Fiscal
+		lineageTag: 4bb59467-914b-4dc2-809c-1161d695b1c2
+		summarizeBy: sum
+		sourceColumn: FiscalYearIndex
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalMonthNum
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d6c034f2-07dc-4c35-ba68-183673e8440f
+		summarizeBy: sum
+		sourceColumn: FiscalMonthNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalQuarterNum
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6bfde1cf-1aca-48e7-9d08-6923c0bbdf3e
+		summarizeBy: sum
+		sourceColumn: FiscalQuarterNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalQuarterName
+		dataType: string
+		displayFolder: Fiscal
+		lineageTag: a90e2ab2-6c2a-407f-8e68-ae1dab931d6c
+		summarizeBy: none
+		sourceColumn: FiscalQuarterName
+		sortByColumn: FiscalQuarterNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalQuarterIndex
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Fiscal
+		lineageTag: 66e5961a-87df-4202-b160-2a94c5fe9350
+		summarizeBy: sum
+		sourceColumn: FiscalQuarterIndex
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsToday
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: Day\Flags
+		lineageTag: 279056b1-b7b4-4b7e-a9af-638b1dd189e9
+		summarizeBy: none
+		sourceColumn: IsToday
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsYesterday
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: Day\Flags
+		lineageTag: 5cc17df7-795f-4fc7-88e4-9640545b45bc
+		summarizeBy: none
+		sourceColumn: IsYesterday
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsCurrentWeek
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: Week\Flags
+		lineageTag: 861e603a-03f7-4595-8b31-66c322ae6162
+		summarizeBy: none
+		sourceColumn: IsCurrentWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsCurrentMonth
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: Month\Flags
+		lineageTag: 09a0704b-4086-4883-a6da-456045287a29
+		summarizeBy: none
+		sourceColumn: IsCurrentMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsCurrentQuarter
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: Quarter\Flags
+		lineageTag: 6dd050b7-52f1-4a64-bea9-8c420bb23111
+		summarizeBy: none
+		sourceColumn: IsCurrentQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsCurrentYear
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: Year\Flags
+		lineageTag: f72fef43-5108-4ae3-8e7e-67be88e2f9d3
+		summarizeBy: none
+		sourceColumn: IsCurrentYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsLastWeek
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: Week\Flags
+		lineageTag: 3c47bf2c-5116-435a-ac9b-ed04e029a1e1
+		summarizeBy: none
+		sourceColumn: IsLastWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsLastMonth
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: Month\Flags
+		lineageTag: a81de8a6-54a2-45bc-8a3b-31483c402683
+		summarizeBy: none
+		sourceColumn: IsLastMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsLastQuarter
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: Quarter\Flags
+		lineageTag: c5e332fd-fa8a-4434-8a86-fb0f0efb9b85
+		summarizeBy: none
+		sourceColumn: IsLastQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsLastYear
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: Year\Flags
+		lineageTag: 1f8d4e63-ef0d-4e22-a910-99271e64c2b9
+		summarizeBy: none
+		sourceColumn: IsLastYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWTD
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: Week\Flags
+		lineageTag: e6c26428-0583-4ce8-9174-cedef1adc4e0
+		summarizeBy: none
+		sourceColumn: IsWTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsMTD
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: Month\Flags
+		lineageTag: c942e6ad-b94c-4ba0-9ac8-2c545eae5cd5
+		summarizeBy: none
+		sourceColumn: IsMTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsQTD
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: Quarter\Flags
+		lineageTag: 1e825882-ea14-4d32-82b2-334b9b6eae45
+		summarizeBy: none
+		sourceColumn: IsQTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsYTD
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: Helpers
+		lineageTag: 50458543-8ac6-4413-9138-3d1c267e46ac
+		summarizeBy: none
+		sourceColumn: IsYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey_LastWeek
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d7c045b7-988a-4caa-b431-8d38e97f9778
+		summarizeBy: sum
+		sourceColumn: DateKey_LastWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey_LastMonth
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e2dda786-cd38-46a0-b69a-906bf06eab4a
+		summarizeBy: sum
+		sourceColumn: DateKey_LastMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey_LastQuarter
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e1ab56ee-7658-401f-b472-2cb5928ef5c4
+		summarizeBy: sum
+		sourceColumn: DateKey_LastQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey_LastYear
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4ba7c60d-c6d7-4c20-9521-ff222a64808c
+		summarizeBy: sum
+		sourceColumn: DateKey_LastYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey_SameWeekLastYear
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f2efd8f3-79f9-43c2-93c5-b142f7e0dd18
+		summarizeBy: sum
+		sourceColumn: DateKey_SameWeekLastYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey_SameMonthLastYear
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cbb1e792-2a50-4880-8730-5289c4b980ce
+		summarizeBy: sum
+		sourceColumn: DateKey_SameMonthLastYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey_SameQuarterLastYear
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b28026c8-d7a0-47ed-939a-d6dd197a0797
+		summarizeBy: sum
+		sourceColumn: DateKey_SameQuarterLastYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column RelativePeriod
+		dataType: string
+		displayFolder: Helpers
+		lineageTag: 8a736f3b-0c4a-4496-9114-d99aba5cc0a0
+		summarizeBy: none
+		sourceColumn: RelativePeriod
+		sortByColumn: RelativePeriodSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column RelativePeriodSort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 82c42f17-e6d5-4e0e-ba2b-fe90ae0d87b6
+		summarizeBy: sum
+		sourceColumn: RelativePeriodSort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = m
+		mode: import
+		source = ```
+				let
+				    // ========================================================================
+				    // CONFIGURATION
+				    // ========================================================================
+				    StartDate = #date(2020, 1, 1),
+				    EndDate = #date(2026, 12, 31),
+				    FiscalYearStartMonth = 7,  // July = 7
+				    Today = Date.From(DateTime.LocalNow()),
+				    
+				    // ========================================================================
+				    // BASE DATE LIST
+				    // ========================================================================
+				    NumberOfDays = Duration.Days(EndDate - StartDate) + 1,
+				    DateList = List.Dates(StartDate, NumberOfDays, #duration(1, 0, 0, 0)),
+				    TableFromList = Table.FromList(DateList, Splitter.SplitByNothing()),
+				    ChangedType = Table.TransformColumnTypes(TableFromList, {{"Column1", type date}}),
+				    RenamedColumns = Table.RenameColumns(ChangedType, {{"Column1", "Date"}}),
+				    
+				    // ========================================================================
+				    // PRIMARY KEY & INDEX
+				    // ========================================================================
+				    AddDateIndex = Table.AddIndexColumn(RenamedColumns, "DateIndex", 1, 1, Int64.Type),
+				    InsertDateKey = Table.AddColumn(AddDateIndex, "DateKey", 
+				        each Number.From(Date.ToText([Date], "yyyyMMdd")), Int64.Type),
+				    
+				    // ========================================================================
+				    // YEAR ATTRIBUTES
+				    // ========================================================================
+				    InsertYear = Table.AddColumn(InsertDateKey, "Year", 
+				        each Date.Year([Date]), Int64.Type),
+				    InsertYearName = Table.AddColumn(InsertYear, "YearName", 
+				        each "CY " & Text.From([Year]), type text),
+				    AddYearIndex = Table.AddColumn(InsertYearName, "YearIndex",
+				        each [Year] - Date.Year(StartDate) + 1, Int64.Type),
+				    
+				    // ========================================================================
+				    // QUARTER ATTRIBUTES
+				    // ========================================================================
+				    InsertQuarter = Table.AddColumn(AddYearIndex, "QuarterNum", 
+				        each Date.QuarterOfYear([Date]), Int64.Type),
+				    InsertQuarterName = Table.AddColumn(InsertQuarter, "QuarterName", 
+				        each "Q" & Text.From([QuarterNum]), type text),
+				    InsertYearQuarter = Table.AddColumn(InsertQuarterName, "YearQuarter", 
+				        each Text.From([Year]) & "-Q" & Text.From([QuarterNum]), type text),
+				    InsertYearQuarterSort = Table.AddColumn(InsertYearQuarter, "YearQuarterSort", 
+				        each [Year] * 10 + [QuarterNum], Int64.Type),
+				    AddQuarterIndex = Table.AddColumn(InsertYearQuarterSort, "QuarterIndex",
+				        each ([Year] - Date.Year(StartDate)) * 4 + [QuarterNum], Int64.Type),
+				    
+				    // ========================================================================
+				    // MONTH ATTRIBUTES
+				    // ========================================================================
+				    InsertMonth = Table.AddColumn(AddQuarterIndex, "MonthNum", 
+				        each Date.Month([Date]), Int64.Type),
+				    InsertMonthName = Table.AddColumn(InsertMonth, "MonthName", 
+				        each Date.MonthName([Date]), type text),
+				    InsertMonthShort = Table.AddColumn(InsertMonthName, "MonthShort", 
+				        each Text.Start([MonthName], 3), type text),
+				    InsertYearMonth = Table.AddColumn(InsertMonthShort, "YearMonth", 
+				        each Date.ToText([Date], "yyyy-MM"), type text),
+				    InsertYearMonthName = Table.AddColumn(InsertYearMonth, "YearMonthName", 
+				        each Date.ToText([Date], "MMM yyyy"), type text),
+				    InsertYearMonthSort = Table.AddColumn(InsertYearMonthName, "YearMonthSort", 
+				        each [Year] * 100 + [MonthNum], Int64.Type),
+				    AddMonthIndex = Table.AddColumn(InsertYearMonthSort, "MonthIndex",
+				        each ([Year] - Date.Year(StartDate)) * 12 + [MonthNum], Int64.Type),
+				    
+				    // ========================================================================
+				    // WEEK ATTRIBUTES
+				    // ========================================================================
+				    InsertWeekNum = Table.AddColumn(AddMonthIndex, "WeekNumInYear", 
+				        each Date.WeekOfYear([Date], Day.Monday), Int64.Type),
+				    InsertWeekStartDate = Table.AddColumn(InsertWeekNum, "WeekStartDate", 
+				        each Date.StartOfWeek([Date], Day.Monday), type date),
+				    InsertWeekEndDate = Table.AddColumn(InsertWeekStartDate, "WeekEndDate", 
+				        each Date.EndOfWeek([Date], Day.Monday), type date),
+				    InsertWeekKey = Table.AddColumn(InsertWeekEndDate, "WeekKey",
+				        each Number.From(Date.ToText([WeekStartDate], "yyyyMMdd")), Int64.Type),
+				    InsertYearWeek = Table.AddColumn(InsertWeekKey, "YearWeek",
+				        each Text.From([Year]) & "-W" & Text.PadStart(Text.From([WeekNumInYear]), 2, "0"), type text),
+				    InsertYearWeekSort = Table.AddColumn(InsertYearWeek, "YearWeekSort",
+				        each [Year] * 100 + [WeekNumInYear], Int64.Type),
+				    AddWeekIndex = Table.AddColumn(InsertYearWeekSort, "WeekIndex",
+				        each Number.RoundDown(Duration.Days([Date] - StartDate) / 7, 0) + 1, Int64.Type),
+				    
+				    // ========================================================================
+				    // DAY ATTRIBUTES
+				    // ========================================================================
+				    InsertDayOfWeek = Table.AddColumn(AddWeekIndex, "DayOfWeek", 
+				        each Date.DayOfWeek([Date], Day.Monday) + 1, Int64.Type),
+				    InsertDayOfWeekName = Table.AddColumn(InsertDayOfWeek, "DayOfWeekName", 
+				        each Date.DayOfWeekName([Date]), type text),
+				    InsertDayOfWeekShort = Table.AddColumn(InsertDayOfWeekName, "DayOfWeekShort", 
+				        each Text.Start([DayOfWeekName], 3), type text),
+				    InsertDayOfMonth = Table.AddColumn(InsertDayOfWeekShort, "DayOfMonth", 
+				        each Date.Day([Date]), Int64.Type),
+				    InsertDayOfYear = Table.AddColumn(InsertDayOfMonth, "DayOfYear", 
+				        each Date.DayOfYear([Date]), Int64.Type),
+				    
+				    // ========================================================================
+				    // WORKING DAY FLAGS
+				    // ========================================================================
+				    InsertIsWeekday = Table.AddColumn(InsertDayOfYear, "IsWeekday", 
+				        each [DayOfWeek] <= 5, type logical),
+				    InsertIsWeekend = Table.AddColumn(InsertIsWeekday, "IsWeekend", 
+				        each [DayOfWeek] >= 6, type logical),
+				    
+				    // ========================================================================
+				    // FISCAL YEAR ATTRIBUTES
+				    // ========================================================================
+				    InsertFiscalYear = Table.AddColumn(InsertIsWeekend, "FiscalYear", 
+				        each if [MonthNum] >= FiscalYearStartMonth then [Year] + 1 else [Year], Int64.Type),
+				    InsertFiscalYearName = Table.AddColumn(InsertFiscalYear, "FiscalYearName", 
+				        each "FY " & Text.From([FiscalYear]), type text),
+				    AddFiscalYearIndex = Table.AddColumn(InsertFiscalYearName, "FiscalYearIndex",
+				        each [FiscalYear] - (if Date.Month(StartDate) >= FiscalYearStartMonth 
+				             then Date.Year(StartDate) + 1 else Date.Year(StartDate)) + 1, Int64.Type),
+				    
+				    InsertFiscalMonthNum = Table.AddColumn(AddFiscalYearIndex, "FiscalMonthNum",
+				        each if [MonthNum] >= FiscalYearStartMonth 
+				             then [MonthNum] - FiscalYearStartMonth + 1 
+				             else [MonthNum] - FiscalYearStartMonth + 13, Int64.Type),
+				    InsertFiscalQuarter = Table.AddColumn(InsertFiscalMonthNum, "FiscalQuarterNum", 
+				        each Number.RoundUp([FiscalMonthNum] / 3, 0), Int64.Type),
+				    InsertFiscalQuarterName = Table.AddColumn(InsertFiscalQuarter, "FiscalQuarterName", 
+				        each "FQ" & Text.From([FiscalQuarterNum]), type text),
+				    AddFiscalQuarterIndex = Table.AddColumn(InsertFiscalQuarterName, "FiscalQuarterIndex",
+				        each ([FiscalYear] - (if Date.Month(StartDate) >= FiscalYearStartMonth 
+				             then Date.Year(StartDate) + 1 else Date.Year(StartDate))) * 4 + [FiscalQuarterNum], Int64.Type),
+				    
+				    // ========================================================================
+				    // RELATIVE PERIOD FLAGS - CURRENT
+				    // ========================================================================
+				    InsertIsToday = Table.AddColumn(AddFiscalQuarterIndex, "IsToday", 
+				        each [Date] = Today, type logical),
+				    InsertIsYesterday = Table.AddColumn(InsertIsToday, "IsYesterday", 
+				        each [Date] = Date.AddDays(Today, -1), type logical),
+				    
+				    InsertIsCurrentWeek = Table.AddColumn(InsertIsYesterday, "IsCurrentWeek",
+				        each Date.StartOfWeek([Date], Day.Monday) = Date.StartOfWeek(Today, Day.Monday), type logical),
+				    InsertIsCurrentMonth = Table.AddColumn(InsertIsCurrentWeek, "IsCurrentMonth", 
+				        each [Year] = Date.Year(Today) and [MonthNum] = Date.Month(Today), type logical),
+				    InsertIsCurrentQuarter = Table.AddColumn(InsertIsCurrentMonth, "IsCurrentQuarter", 
+				        each [Year] = Date.Year(Today) and [QuarterNum] = Date.QuarterOfYear(Today), type logical),
+				    InsertIsCurrentYear = Table.AddColumn(InsertIsCurrentQuarter, "IsCurrentYear", 
+				        each [Year] = Date.Year(Today), type logical),
+				    
+				    // ========================================================================
+				    // RELATIVE PERIOD FLAGS - LAST
+				    // ========================================================================
+				    InsertIsLastWeek = Table.AddColumn(InsertIsCurrentYear, "IsLastWeek",
+				        each Date.StartOfWeek([Date], Day.Monday) = Date.StartOfWeek(Date.AddDays(Today, -7), Day.Monday), type logical),
+				    InsertIsLastMonth = Table.AddColumn(InsertIsLastWeek, "IsLastMonth", 
+				        each Date.AddMonths([Date], 1) >= Date.StartOfMonth(Today) 
+				             and Date.AddMonths([Date], 1) < Date.AddMonths(Date.StartOfMonth(Today), 1), type logical),
+				    InsertIsLastQuarter = Table.AddColumn(InsertIsLastMonth, "IsLastQuarter", 
+				        each [YearQuarterSort] = Date.Year(Today) * 10 + Date.QuarterOfYear(Today) - 1, type logical),
+				    InsertIsLastYear = Table.AddColumn(InsertIsLastQuarter, "IsLastYear", 
+				        each [Year] = Date.Year(Today) - 1, type logical),
+				    
+				    // ========================================================================
+				    // PERIOD-TO-DATE FLAGS
+				    // ========================================================================
+				    InsertIsWTD = Table.AddColumn(InsertIsLastYear, "IsWTD",
+				        each [Date] >= Date.StartOfWeek(Today, Day.Monday) and [Date] <= Today, type logical),
+				    InsertIsMTD = Table.AddColumn(InsertIsWTD, "IsMTD", 
+				        each [Date] >= Date.StartOfMonth(Today) and [Date] <= Today, type logical),
+				    InsertIsQTD = Table.AddColumn(InsertIsMTD, "IsQTD", 
+				        each [Date] >= Date.StartOfQuarter(Today) and [Date] <= Today, type logical),
+				    InsertIsYTD = Table.AddColumn(InsertIsQTD, "IsYTD", 
+				        each [Date] >= Date.StartOfYear(Today) and [Date] <= Today, type logical),
+				    
+				    // ========================================================================
+				    // OFFSET KEYS - FOR WoW, MoM, QoQ, YoY COMPARISONS
+				    // ========================================================================
+				    
+				    // Week-over-Week (Last Week)
+				    InsertDateKeyLastWeek = Table.AddColumn(InsertIsYTD, "DateKey_LastWeek", 
+				        each Number.From(Date.ToText(Date.AddDays([Date], -7), "yyyyMMdd")), Int64.Type),
+				    
+				    // Month-over-Month (Last Month)
+				    InsertDateKeyLastMonth = Table.AddColumn(InsertDateKeyLastWeek, "DateKey_LastMonth", 
+				        each Number.From(Date.ToText(Date.AddMonths([Date], -1), "yyyyMMdd")), Int64.Type),
+				    
+				    // Quarter-over-Quarter (Last Quarter)
+				    InsertDateKeyLastQuarter = Table.AddColumn(InsertDateKeyLastMonth, "DateKey_LastQuarter", 
+				        each Number.From(Date.ToText(Date.AddMonths([Date], -3), "yyyyMMdd")), Int64.Type),
+				    
+				    // Year-over-Year (Last Year Same Date)
+				    InsertDateKeyLastYear = Table.AddColumn(InsertDateKeyLastQuarter, "DateKey_LastYear", 
+				        each Number.From(Date.ToText(Date.AddYears([Date], -1), "yyyyMMdd")), Int64.Type),
+				    
+				    // ========================================================================
+				    // SAME PERIOD LAST YEAR KEYS
+				    // ========================================================================
+				    
+				    // Same Week Last Year (52 or 53 weeks ago)
+				    InsertDateKeySameWeekLY = Table.AddColumn(InsertDateKeyLastYear, "DateKey_SameWeekLastYear",
+				        each Number.From(Date.ToText(Date.AddDays([Date], -364), "yyyyMMdd")), Int64.Type),
+				    
+				    // Same Month Last Year
+				    InsertDateKeySameMonthLY = Table.AddColumn(InsertDateKeySameWeekLY, "DateKey_SameMonthLastYear",
+				        each Number.From(Date.ToText(Date.AddYears([Date], -1), "yyyyMMdd")), Int64.Type),
+				    
+				    // Same Quarter Last Year (4 quarters ago)
+				    InsertDateKeySameQuarterLY = Table.AddColumn(InsertDateKeySameMonthLY, "DateKey_SameQuarterLastYear",
+				        each Number.From(Date.ToText(Date.AddMonths([Date], -12), "yyyyMMdd")), Int64.Type),
+				    
+				    // ========================================================================
+				    // RELATIVE PERIOD HELPER (FOR SLICERS)
+				    // ========================================================================
+				    InsertRelativePeriod = Table.AddColumn(InsertDateKeySameQuarterLY, "RelativePeriod", 
+				        each if [IsToday] then "Today"
+				             else if [IsYesterday] then "Yesterday"
+				             else if [IsCurrentWeek] then "Current Week"
+				             else if [IsLastWeek] then "Last Week"
+				             else if [IsCurrentMonth] then "Current Month"
+				             else if [IsLastMonth] then "Last Month"
+				             else if [IsCurrentQuarter] then "Current Quarter"
+				             else if [IsLastQuarter] then "Last Quarter"
+				             else if [IsCurrentYear] then "Current Year"
+				             else if [IsLastYear] then "Last Year"
+				             else "Other", type text),
+				    
+				    // Sort order for RelativePeriod
+				    InsertRelativePeriodSort = Table.AddColumn(InsertRelativePeriod, "RelativePeriodSort",
+				        each if [IsToday] then 1
+				             else if [IsYesterday] then 2
+				             else if [IsCurrentWeek] then 3
+				             else if [IsLastWeek] then 4
+				             else if [IsCurrentMonth] then 5
+				             else if [IsLastMonth] then 6
+				             else if [IsCurrentQuarter] then 7
+				             else if [IsLastQuarter] then 8
+				             else if [IsCurrentYear] then 9
+				             else if [IsLastYear] then 10
+				             else 99, Int64.Type)
+				in
+				    InsertRelativePeriodSort
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

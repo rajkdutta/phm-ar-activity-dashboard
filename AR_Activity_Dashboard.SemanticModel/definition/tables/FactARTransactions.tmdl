@@ -1,0 +1,570 @@
+table FactARTransactions
+	lineageTag: 7347c6de-ad64-4986-880b-eb8a33409125
+
+	column PtKey
+		dataType: int64
+		formatString: 0
+		lineageTag: d90da088-1537-413f-a89a-05903c511b83
+		summarizeBy: none
+		sourceColumn: PtKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PayorKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 14ac76cd-ddd3-425c-85c4-29ddd443e991
+		summarizeBy: none
+		sourceColumn: PayorKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column InsName
+		dataType: string
+		lineageTag: 25f50f4b-1719-4c1b-8e3a-8de181463fe1
+		summarizeBy: none
+		sourceColumn: InsName
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvKey
+		dataType: int64
+		formatString: 0
+		lineageTag: c57e4107-e41a-45bc-b8b5-a3e4687d256d
+		summarizeBy: none
+		sourceColumn: InvKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvNbrDisplay
+		dataType: int64
+		formatString: 0
+		lineageTag: 4da89971-f9e8-44c7-b111-23c26de6a8ca
+		summarizeBy: sum
+		sourceColumn: InvNbrDisplay
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemID
+		dataType: string
+		lineageTag: 08a5044b-20e5-46e8-b70d-1573da7b86a4
+		summarizeBy: none
+		sourceColumn: ItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PmtDt
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c4b69337-9c0e-42c6-8a14-852a0c4e26ed
+		summarizeBy: none
+		sourceColumn: PmtDt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TransType
+		dataType: string
+		lineageTag: 6aba3533-e3e8-44b0-b0b4-f384ffb11c2d
+		summarizeBy: none
+		sourceColumn: TransType
+
+		annotation SummarizationSetBy = Automatic
+
+	column BillPd
+		dataType: string
+		lineageTag: 2e0a31fb-b1c8-46dd-b274-e11ffc4b9c60
+		summarizeBy: none
+		sourceColumn: BillPd
+
+		annotation SummarizationSetBy = Automatic
+
+	column Charge
+		dataType: string
+		lineageTag: 986481b2-3600-4853-b86f-202a553b5978
+		summarizeBy: none
+		sourceColumn: Charge
+
+		annotation SummarizationSetBy = Automatic
+
+	column Allow
+		dataType: string
+		lineageTag: fc06c781-58e9-4891-a433-e89ce1bc3868
+		summarizeBy: none
+		sourceColumn: Allow
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tax
+		dataType: string
+		lineageTag: 2b99f8df-ff5a-4da6-b2dd-e6adaa70a1ed
+		summarizeBy: none
+		sourceColumn: Tax
+
+		annotation SummarizationSetBy = Automatic
+
+	column TaxZone
+		dataType: string
+		lineageTag: 96bcc95f-add0-4f33-b067-f598e918aabc
+		summarizeBy: none
+		sourceColumn: TaxZone
+
+		annotation SummarizationSetBy = Automatic
+
+	column WA
+		dataType: string
+		lineageTag: aad4e650-afb0-4c4f-8d20-a3faedf743a6
+		summarizeBy: none
+		sourceColumn: WA
+
+		annotation SummarizationSetBy = Automatic
+
+	column AA
+		dataType: string
+		lineageTag: 36e519e5-60d5-4c63-8afa-4b5b4da18980
+		summarizeBy: none
+		sourceColumn: AA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Adjust
+		dataType: double
+		lineageTag: c0b2a1c2-df3d-4564-968a-f7371a48fbcf
+		summarizeBy: sum
+		sourceColumn: Adjust
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WriteOff
+		dataType: double
+		lineageTag: b5786092-43b2-4e3c-8442-de26ca148053
+		summarizeBy: sum
+		sourceColumn: WriteOff
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Refund
+		dataType: string
+		lineageTag: d0e1f717-f58e-484c-b180-05c5144eebbd
+		summarizeBy: none
+		sourceColumn: Refund
+
+		annotation SummarizationSetBy = Automatic
+
+	column Recoupment
+		dataType: string
+		lineageTag: a6bfadac-eac1-42f5-a2d9-461f76515350
+		summarizeBy: none
+		sourceColumn: Recoupment
+
+		annotation SummarizationSetBy = Automatic
+
+	column SCRefund
+		dataType: string
+		lineageTag: ee84519b-c7fc-4fac-a9f5-6a297d6f5f67
+		summarizeBy: none
+		sourceColumn: SCRefund
+
+		annotation SummarizationSetBy = Automatic
+
+	column SCPayment
+		dataType: string
+		lineageTag: b37eb312-bff6-4c60-b6c5-dc6b78cef857
+		summarizeBy: none
+		sourceColumn: SCPayment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Payment
+		dataType: string
+		lineageTag: 5e5a571c-ab98-47c9-bdf5-b0a35b4970e4
+		summarizeBy: none
+		sourceColumn: Payment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TOTAL PAYMENT'
+		dataType: int64
+		formatString: #,0
+		lineageTag: f0716d44-a8fa-4095-80d2-9825cf352a6f
+		summarizeBy: sum
+		sourceColumn: TOTAL PAYMENT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column Referral
+		dataType: string
+		lineageTag: 8ea7d961-27f4-4226-bcb8-c4f703016853
+		summarizeBy: none
+		sourceColumn: Referral
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReferralType
+		dataType: string
+		lineageTag: e34009f5-3782-41bf-9106-45139424f352
+		summarizeBy: none
+		sourceColumn: ReferralType
+
+		annotation SummarizationSetBy = Automatic
+
+	column MarketingRep
+		dataType: string
+		lineageTag: a3e07e30-58d4-4438-b164-3ddeca85d433
+		summarizeBy: none
+		sourceColumn: MarketingRep
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 707f3b2b-834a-496e-81fb-1328b77013e9
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Manufacturer
+		dataType: string
+		lineageTag: c588d760-cdc4-4882-b433-f4a300bb0c45
+		summarizeBy: none
+		sourceColumn: Manufacturer
+
+		annotation SummarizationSetBy = Automatic
+
+	column ManufPartNumber
+		dataType: string
+		lineageTag: a781325e-14a2-4800-8d72-1a6b8dd78b9f
+		summarizeBy: none
+		sourceColumn: ManufPartNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column HCPC
+		dataType: string
+		lineageTag: 70fff7be-72cf-4d60-b086-af6bda923608
+		summarizeBy: none
+		sourceColumn: HCPC
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemGroup
+		dataType: string
+		lineageTag: d287ef5a-a6c1-4986-be55-4e7bcfb540db
+		summarizeBy: none
+		sourceColumn: ItemGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column InsuranceGroup
+		dataType: string
+		lineageTag: c6a3aace-6975-433c-8315-d944d5ee4e72
+		summarizeBy: none
+		sourceColumn: InsuranceGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column PayorLevel
+		dataType: string
+		lineageTag: ec511263-08b2-4dff-912c-3598a34cb310
+		summarizeBy: none
+		sourceColumn: PayorLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column BranchOffice
+		dataType: string
+		lineageTag: 0a876619-9eb8-4b32-98b8-4e08b18fb83b
+		summarizeBy: none
+		sourceColumn: BranchOffice
+
+		annotation SummarizationSetBy = Automatic
+
+	column BranchGroup
+		dataType: string
+		lineageTag: ca83aae2-a857-457e-a8f3-f45034f7b8f4
+		summarizeBy: none
+		sourceColumn: BranchGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceCreateDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 76dc498d-9041-4643-9ba7-c690b16da583
+		summarizeBy: none
+		sourceColumn: InvoiceCreateDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column InvoiceOpenDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 27d555ec-26df-44c6-b194-a0f5c2ab732c
+		summarizeBy: none
+		sourceColumn: InvoiceOpenDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column InvoiceServiceDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5a11a8ee-fce6-40e3-8c48-ac04695c2bcf
+		summarizeBy: none
+		sourceColumn: InvoiceServiceDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column InvoiceDocumentDate
+		dataType: string
+		lineageTag: add3b343-a004-4d3c-bdb3-d7b95c159fd6
+		summarizeBy: none
+		sourceColumn: InvoiceDocumentDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceStatus
+		dataType: string
+		lineageTag: 9399350b-5fde-45ad-be8e-a627a699e562
+		summarizeBy: none
+		sourceColumn: InvoiceStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column SaleType
+		dataType: string
+		lineageTag: 7112764a-f06d-46de-ace7-6c2a4485a4bb
+		summarizeBy: none
+		sourceColumn: SaleType
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentReason
+		dataType: string
+		lineageTag: db57758e-d1b3-416f-b58f-50e31d126060
+		summarizeBy: none
+		sourceColumn: PaymentReason
+
+		annotation SummarizationSetBy = Automatic
+
+	column PtID
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b356554-ffad-4e19-9a46-67a0ccbbd3b4
+		summarizeBy: count
+		sourceColumn: PtID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryCounty
+		dataType: string
+		lineageTag: 3de861c9-f2cd-4958-840c-0dd99438aa77
+		summarizeBy: none
+		sourceColumn: DeliveryCounty
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fc4268a6-9759-4536-ad97-dcf21cfae65c
+		summarizeBy: none
+		sourceColumn: PaymentDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentCreateDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 32f6b518-c29d-45cf-b9a7-85f5561de831
+		summarizeBy: none
+		sourceColumn: PaymentCreateDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentPostedDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5f8b6941-fc5c-4ce1-8c02-332a14436d71
+		summarizeBy: none
+		sourceColumn: PaymentPostedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentDOS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 16bf5993-0673-499a-b4a8-e740c9ba8886
+		summarizeBy: none
+		sourceColumn: PaymentDOS
+
+		annotation SummarizationSetBy = Automatic
+
+	column GlAcctGrpName
+		dataType: string
+		lineageTag: 0a720ee5-3852-4c5b-bb19-5a121301f607
+		summarizeBy: none
+		sourceColumn: GlAcctGrpName
+
+		annotation SummarizationSetBy = Automatic
+
+	column GlPd
+		dataType: int64
+		formatString: 0
+		lineageTag: ffcedc14-f592-4310-b3e9-4733d354964e
+		summarizeBy: sum
+		sourceColumn: GlPd
+
+		annotation SummarizationSetBy = Automatic
+
+	column GlYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b5437cf-3c4d-49e5-9d4f-a3963e3e3996
+		summarizeBy: sum
+		sourceColumn: GlYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemName
+		dataType: string
+		lineageTag: 82187acf-fb5d-410f-a4d2-2a0bf20ffc3e
+		summarizeBy: none
+		sourceColumn: ItemName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemDescription
+		dataType: string
+		lineageTag: a5b4c05c-1da7-4d56-8618-2ff5e4dbebe4
+		summarizeBy: none
+		sourceColumn: ItemDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 5f9e062b-0a0a-433a-9dd2-8717a46502d6
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column StateName
+		dataType: string
+		lineageTag: ba8d084e-9e4e-4ec4-953e-585af68fb1ab
+		summarizeBy: none
+		sourceColumn: StateName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Zip
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f233cac-37fd-4621-b65a-7e0e5b91bfe5
+		summarizeBy: sum
+		sourceColumn: Zip
+
+		annotation SummarizationSetBy = Automatic
+
+	column PmtKey
+		dataType: int64
+		formatString: 0
+		lineageTag: e4dfbbc2-cd3b-4bd7-9a41-8f9028dff764
+		summarizeBy: count
+		sourceColumn: PmtKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PatientBranch
+		dataType: string
+		lineageTag: 6cbf3376-61fd-4c8b-ab2a-8886003b8378
+		summarizeBy: none
+		sourceColumn: PatientBranch
+
+		annotation SummarizationSetBy = Automatic
+
+	column TherapyName
+		dataType: string
+		lineageTag: abdae455-da24-4bcb-bc12-2cbb7a336c62
+		summarizeBy: none
+		sourceColumn: TherapyName
+
+		annotation SummarizationSetBy = Automatic
+
+	column TherapyType
+		dataType: string
+		lineageTag: c76b4581-68e7-41cc-afa2-8cd4a39e23ab
+		summarizeBy: none
+		sourceColumn: TherapyType
+
+		annotation SummarizationSetBy = Automatic
+
+	column ARAgingDays =
+			IF(
+			    FactARTransactions[InvoiceStatus] = "Open",
+			    DATEDIFF(FactARTransactions[InvoiceServiceDate], TODAY(), DAY),
+			    BLANK()
+			)
+		dataType: int64
+		lineageTag: 0d842e46-6bc8-4973-8922-da9bd592f692
+
+	column ARAgingBucket =
+			SWITCH(
+			    TRUE(),
+			    FactARTransactions[ARAgingDays] <= 30, "0-30 Days",
+			    FactARTransactions[ARAgingDays] <= 60, "31-60 Days",
+			    FactARTransactions[ARAgingDays] <= 90, "61-90 Days",
+			    FactARTransactions[ARAgingDays] <= 120, "91-120 Days",
+			    FactARTransactions[ARAgingDays] > 120, "120+ Days",
+			    "N/A"
+			)
+		dataType: string
+		lineageTag: bfd1aadb-011b-4f81-aaf6-d14a4eba47bc
+
+	column PaymentDateKey =
+			IF(
+			    FactARTransactions[PmtDt] <> BLANK(),
+			    INT(FORMAT(FactARTransactions[PmtDt], "YYYYMMDD")),
+			    BLANK()
+			)
+		dataType: int64
+		isHidden
+		lineageTag: 1f9dac6c-353b-4eaf-b8ea-cb6e8623f03d
+
+	column ServiceDateKey =
+			IF(
+			    FactARTransactions[InvoiceServiceDate] <> BLANK(),
+			    INT(FORMAT(FactARTransactions[InvoiceServiceDate], "YYYYMMDD")),
+			    BLANK()
+			)
+		dataType: int64
+		isHidden
+		lineageTag: 71796f29-a760-477a-b4f9-f9ba5afdb4ec
+
+	partition FactARTransactions = m
+		mode: import
+		source =
+				let
+				    Source = _Source_AR_Activity
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

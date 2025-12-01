@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "AR_Activity_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ef3cd5fb-d277-47c2-8458-b214e77daa2b"
+  }
+}

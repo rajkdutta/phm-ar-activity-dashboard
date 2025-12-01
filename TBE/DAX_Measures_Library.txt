@@ -1,0 +1,482 @@
+/* ============================================================================
+   DAX MEASURES LIBRARY - AR Activity Dashboard
+   ============================================================================
+   Copy these measures into Power BI Desktop
+   Organize them using Display Folders as indicated
+   ============================================================================ */
+
+// ============================================================================
+// CORE FINANCIAL METRICS (Display Folder: "Financial\Core")
+// ============================================================================
+
+Total Charges = 
+SUM(FactARTransactions[Charge])
+
+Total Payments = 
+SUM(FactARTransactions[Payment])
+
+Total Allowable = 
+SUM(FactARTransactions[Allow])
+
+Total Adjustments = 
+SUM(FactARTransactions[Adjust])
+
+Total WriteOffs = 
+SUM(FactARTransactions[WriteOff])
+
+Total Refunds = 
+SUM(FactARTransactions[Refund])
+
+Net Payment = 
+[Total Payments] - [Total Refunds]
+
+Total Tax = 
+SUM(FactARTransactions[Tax])
+
+// ============================================================================
+// COLLECTION METRICS (Display Folder: "Financial\Collection")
+// ============================================================================
+
+Collection Rate % = 
+DIVIDE([Total Payments], [Total Charges], 0) * 100
+
+Collection Rate vs Allowable % = 
+DIVIDE([Total Payments], [Total Allowable], 0) * 100
+
+Write-off Rate % = 
+DIVIDE([Total WriteOffs], [Total Charges], 0) * 100
+
+Adjustment Rate % = 
+DIVIDE([Total Adjustments], [Total Charges], 0) * 100
+
+Refund Rate % = 
+DIVIDE([Total Refunds], [Total Payments], 0) * 100
+
+Net Collection Rate % = 
+DIVIDE([Net Payment], [Total Charges], 0) * 100
+
+// ============================================================================
+// DENIAL METRICS (Display Folder: "Financial\Denials")
+// ============================================================================
+
+Total Denials = 
+CALCULATE(
+    [Total Charges],
+    FactARTransactions[TransType] = "Denial"
+)
+
+Denial Rate % = 
+DIVIDE([Total Denials], [Total Charges], 0) * 100
+
+Denial Count = 
+CALCULATE(
+    COUNTROWS(FactARTransactions),
+    FactARTransactions[TransType] = "Denial"
+)
+
+Average Denial Amount = 
+DIVIDE([Total Denials], [Denial Count], 0)
+
+// ============================================================================
+// AR METRICS (Display Folder: "AR\Outstanding")
+// ============================================================================
+
+Outstanding AR = 
+CALCULATE(
+    [Total Charges] - [Total Payments],
+    FactARTransactions[InvoiceStatus] = "Open"
+)
+
+Outstanding AR (All Statuses) = 
+[Total Charges] - [Total Payments]
+
+Average Days in AR = 
+AVERAGEX(
+    FILTER(
+        FactARTransactions,
+        FactARTransactions[ARAgingDays] <> BLANK()
+    ),
+    FactARTransactions[ARAgingDays]
+)
+
+Days Sales Outstanding (DSO) = 
+VAR AvgDailyCharges = 
+    DIVIDE(
+        [Total Charges],
+        COUNTROWS(VALUES(DimDate[Date])),
+        0
+    )
+RETURN
+    DIVIDE([Outstanding AR], AvgDailyCharges, 0)
+
+AR Over 90 Days = 
+CALCULATE(
+    [Outstanding AR],
+    FactARTransactions[ARAgingBucket] IN {"91-120 Days", "120+ Days"}
+)
+
+AR Over 90 Days % = 
+DIVIDE([AR Over 90 Days], [Outstanding AR], 0) * 100
+
+// ============================================================================
+// INVOICE METRICS (Display Folder: "Invoice")
+// ============================================================================
+
+Total Invoices = 
+DISTINCTCOUNT(FactARTransactions[InvKey])
+
+Average Invoice Amount = 
+DIVIDE([Total Charges], [Total Invoices], 0)
+
+Open Invoice Count = 
+CALCULATE(
+    [Total Invoices],
+    FactARTransactions[InvoiceStatus] = "Open"
+)
+
+Closed Invoice Count = 
+CALCULATE(
+    [Total Invoices],
+    FactARTransactions[InvoiceStatus] = "Closed"
+)
+
+Open Invoice Value = 
+CALCULATE(
+    [Total Charges] - [Total Payments],
+    FactARTransactions[InvoiceStatus] = "Open"
+)
+
+Pending Invoice Count = 
+CALCULATE(
+    [Total Invoices],
+    FactARTransactions[InvoiceStatus] = "Pending"
+)
+
+Invoice Closure Rate % = 
+DIVIDE([Closed Invoice Count], [Total Invoices], 0) * 100
+
+// ============================================================================
+// PATIENT METRICS (Display Folder: "Patient")
+// ============================================================================
+
+Active Patients = 
+DISTINCTCOUNT(FactARTransactions[PtKey])
+
+Revenue Per Patient = 
+DIVIDE([Total Payments], [Active Patients], 0)
+
+Average Charge Per Patient = 
+DIVIDE([Total Charges], [Active Patients], 0)
+
+Patients with Outstanding Balance = 
+CALCULATE(
+    DISTINCTCOUNT(FactARTransactions[PtKey]),
+    FactARTransactions[InvoiceStatus] = "Open"
+)
+
+// ============================================================================
+// TIME INTELLIGENCE (Display Folder: "Time Intelligence")
+// ============================================================================
+
+Total Charges MTD = 
+TOTALMTD([Total Charges], DimDate[Date])
+
+Total Charges QTD = 
+TOTALQTD([Total Charges], DimDate[Date])
+
+Total Charges YTD = 
+TOTALYTD([Total Charges], DimDate[Date])
+
+Total Payments MTD = 
+TOTALMTD([Total Payments], DimDate[Date])
+
+Total Payments YTD = 
+TOTALYTD([Total Payments], DimDate[Date])
+
+Total Charges Prior Month = 
+CALCULATE(
+    [Total Charges],
+    DATEADD(DimDate[Date], -1, MONTH)
+)
+
+Total Payments Prior Month = 
+CALCULATE(
+    [Total Payments],
+    DATEADD(DimDate[Date], -1, MONTH)
+)
+
+Charge Growth MoM % = 
+VAR CurrentMonth = [Total Charges]
+VAR PriorMonth = [Total Charges Prior Month]
+RETURN
+    DIVIDE(CurrentMonth - PriorMonth, PriorMonth, 0) * 100
+
+Payment Growth MoM % = 
+VAR CurrentMonth = [Total Payments]
+VAR PriorMonth = [Total Payments Prior Month]
+RETURN
+    DIVIDE(CurrentMonth - PriorMonth, PriorMonth, 0) * 100
+
+Total Charges Same Period Last Year = 
+CALCULATE(
+    [Total Charges],
+    DATEADD(DimDate[Date], -1, YEAR)
+)
+
+YoY Charge Growth % = 
+VAR CurrentYear = [Total Charges]
+VAR LastYear = [Total Charges Same Period Last Year]
+RETURN
+    DIVIDE(CurrentYear - LastYear, LastYear, 0) * 100
+
+Rolling 3 Month Charges = 
+CALCULATE(
+    [Total Charges],
+    DATESINPERIOD(
+        DimDate[Date],
+        LASTDATE(DimDate[Date]),
+        -3,
+        MONTH
+    )
+)
+
+Rolling 3 Month Payments = 
+CALCULATE(
+    [Total Payments],
+    DATESINPERIOD(
+        DimDate[Date],
+        LASTDATE(DimDate[Date]),
+        -3,
+        MONTH
+    )
+)
+
+// ============================================================================
+// PAYOR ANALYSIS (Display Folder: "Payor")
+// ============================================================================
+
+Payor Count = 
+DISTINCTCOUNT(DimPayor[PayorKey])
+
+Government Payor Charges = 
+CALCULATE(
+    [Total Charges],
+    DimPayor[IsGovernmentPayor] = TRUE
+)
+
+Commercial Payor Charges = 
+CALCULATE(
+    [Total Charges],
+    DimPayor[PayorCategory] = "Commercial"
+)
+
+Patient Pay Charges = 
+CALCULATE(
+    [Total Charges],
+    DimPayor[PayorCategory] = "Patient Pay"
+)
+
+Top 5 Payor Charges = 
+CALCULATE(
+    [Total Charges],
+    TOPN(
+        5,
+        ALL(DimPayor[InsName]),
+        [Total Charges],
+        DESC
+    )
+)
+
+// ============================================================================
+// RANKING MEASURES (Display Folder: "Rankings")
+// ============================================================================
+
+Payor Rank by Payment = 
+IF(
+    ISINSCOPE(DimPayor[InsName]),
+    RANKX(
+        ALL(DimPayor[InsName]),
+        [Total Payments],
+        ,
+        DESC,
+        DENSE
+    ),
+    BLANK()
+)
+
+Product Rank by Revenue = 
+IF(
+    ISINSCOPE(DimProduct[ItemName]),
+    RANKX(
+        ALL(DimProduct[ItemName]),
+        [Total Payments],
+        ,
+        DESC,
+        DENSE
+    ),
+    BLANK()
+)
+
+State Rank by Charges = 
+IF(
+    ISINSCOPE(DimPatient[StateName]),
+    RANKX(
+        ALL(DimPatient[StateName]),
+        [Total Charges],
+        ,
+        DESC,
+        DENSE
+    ),
+    BLANK()
+)
+
+// ============================================================================
+// VARIANCE ANALYSIS (Display Folder: "Variance")
+// ============================================================================
+
+Charge vs Allowable Variance = 
+[Total Charges] - [Total Allowable]
+
+Charge vs Allowable Variance % = 
+DIVIDE([Charge vs Allowable Variance], [Total Charges], 0) * 100
+
+Payment vs Allowable Variance = 
+[Total Payments] - [Total Allowable]
+
+Collection Efficiency = 
+-- How well are we collecting against what's allowed
+DIVIDE([Total Payments], [Total Allowable], 0) * 100
+
+// ============================================================================
+// THERAPY TYPE ANALYSIS (Display Folder: "Therapy")
+// ============================================================================
+
+IDPN Revenue = 
+CALCULATE(
+    [Total Payments],
+    DimProduct[TherapyType] = "IDPN"
+)
+
+TPN Revenue = 
+CALCULATE(
+    [Total Payments],
+    DimProduct[TherapyType] = "TPN"
+)
+
+Per Diem Revenue = 
+CALCULATE(
+    [Total Payments],
+    DimProduct[IsPerDiem] = TRUE
+)
+
+Per Diem % of Total = 
+DIVIDE([Per Diem Revenue], [Total Payments], 0) * 100
+
+// ============================================================================
+// CONDITIONAL FORMATTING HELPERS (Display Folder: "Formatting")
+// ============================================================================
+
+Collection Rate Color = 
+-- Returns color code for conditional formatting
+-- Green > 70%, Yellow 50-70%, Red < 50%
+SWITCH(
+    TRUE(),
+    [Collection Rate %] >= 70, "#107C10",  -- Green
+    [Collection Rate %] >= 50, "#FFB900",  -- Yellow
+    "#D13438"                               -- Red
+)
+
+AR Aging Status = 
+-- Returns text for status
+SWITCH(
+    TRUE(),
+    [AR Over 90 Days %] >= 30, "Poor",
+    [AR Over 90 Days %] >= 15, "Fair",
+    "Good"
+)
+
+// ============================================================================
+// KPI MEASURES (Display Folder: "KPIs")
+// ============================================================================
+
+Collection Rate Target = 65  -- Adjust as needed
+
+Collection Rate vs Target = 
+[Collection Rate %] - [Collection Rate Target]
+
+Collection Rate Status = 
+SWITCH(
+    TRUE(),
+    [Collection Rate %] >= [Collection Rate Target], "✓ On Target",
+    [Collection Rate %] >= [Collection Rate Target] - 5, "⚠ Below Target",
+    "✗ Poor Performance"
+)
+
+DSO Target = 45  -- Adjust as needed
+
+DSO vs Target = 
+[Days Sales Outstanding (DSO)] - [DSO Target]
+
+DSO Status = 
+IF(
+    [Days Sales Outstanding (DSO)] <= [DSO Target],
+    "✓ On Target",
+    "⚠ Above Target"
+)
+
+// ============================================================================
+// COUNT MEASURES (Display Folder: "Counts")
+// ============================================================================
+
+Transaction Count = 
+COUNTROWS(FactARTransactions)
+
+Payment Transaction Count = 
+CALCULATE(
+    COUNTROWS(FactARTransactions),
+    FactARTransactions[TransType] IN {"Payment", "Applied Payment"}
+)
+
+Adjustment Transaction Count = 
+CALCULATE(
+    COUNTROWS(FactARTransactions),
+    FactARTransactions[TransType] IN {
+        "Adjust Allowable", 
+        "Write-Off", 
+        "Write-Off Allowable", 
+        "Credit Adjustment"
+    }
+)
+
+/* ============================================================================
+   FORMAT STRINGS TO APPLY:
+   
+   Currency Measures:
+   - Format: $#,##0.00
+   - Examples: Total Charges, Total Payments, Outstanding AR
+   
+   Percentage Measures:
+   - Format: 0.00%
+   - Examples: Collection Rate %, Write-off Rate %
+   
+   Count Measures:
+   - Format: #,##0
+   - Examples: Total Invoices, Active Patients
+   
+   Days Measures:
+   - Format: 0
+   - Examples: Average Days in AR, DSO
+   
+   ============================================================================ */
+
+/* ============================================================================
+   DEPLOYMENT INSTRUCTIONS:
+   
+   1. Create a new table named "_Measures" (no columns needed)
+   2. Copy each measure above into Power BI
+   3. Set the Display Folder property for organization
+   4. Apply format strings as noted
+   5. Test each measure with sample data
+   
+   PRO TIP: Use Tabular Editor to bulk import these measures faster!
+   ============================================================================ */

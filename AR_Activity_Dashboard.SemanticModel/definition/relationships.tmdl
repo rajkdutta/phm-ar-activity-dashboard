@@ -1,0 +1,16 @@
+relationship AutoDetected_26c6d89a-5563-4d4a-9f1d-2c91e3bfc813
+	fromColumn: FactARTransactions.PayorKey
+	toColumn: DimPayor.PayorKey
+
+relationship AutoDetected_e2f1f636-49d3-4c03-8eac-93d0750e304a
+	fromColumn: FactARTransactions.PtKey
+	toColumn: DimPatient.PtKey
+
+relationship ed6a1d33-fb0e-b49c-c7b2-129a170d004f
+	fromColumn: FactARTransactions.ItemID
+	toColumn: DimProduct.ItemID
+
+relationship 2cd27d23-2c57-d690-a984-c9b861afdf37
+	fromColumn: FactARTransactions.InvKey
+	toColumn: DimInvoice.InvKey
+

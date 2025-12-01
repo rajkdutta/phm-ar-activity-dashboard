@@ -1,0 +1,14 @@
+expression _Source_AR_Activity =
+		let
+		    Source = Excel.Workbook(File.Contents("C:\Users\rajkd\PB\PHM\AR Activity by Payor.xlsx"), null, true),
+		    #"AR Activity by Payor_Sheet" = Source{[Item="AR Activity by Payor",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(#"AR Activity by Payor_Sheet", [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"PtKey", Int64.Type}, {"PayorKey", Int64.Type}, {"InsName", type text}, {"InvKey", Int64.Type}, {"InvNbrDisplay", Int64.Type}, {"ItemID", type any}, {"PmtDt", type date}, {"TransType", type text}, {"BillPd", type any}, {"Charge", type any}, {"Allow", type any}, {"Tax", type any}, {"TaxZone", type text}, {"WA", type any}, {"AA", type any}, {"Adjust", type number}, {"WriteOff", type number}, {"Refund", type any}, {"Recoupment", type any}, {"SCRefund", type any}, {"SCPayment", type any}, {"Payment", type any}, {"TOTAL PAYMENT", Int64.Type}, {"Referral", type text}, {"ReferralType", type text}, {"MarketingRep", type text}, {"Quantity", Int64.Type}, {"Manufacturer", type text}, {"ManufPartNumber", type any}, {"HCPC", type text}, {"ItemGroup", type text}, {"InsuranceGroup", type text}, {"PayorLevel", type text}, {"BranchOffice", type text}, {"BranchGroup", type text}, {"InvoiceCreateDate", type date}, {"InvoiceOpenDate", type date}, {"InvoiceServiceDate", type date}, {"InvoiceDocumentDate", type any}, {"InvoiceStatus", type text}, {"SaleType", type text}, {"PaymentReason", type text}, {"PtID", Int64.Type}, {"DeliveryCounty", type text}, {"PaymentDate", type datetime}, {"PaymentCreateDate", type datetime}, {"PaymentPostedDate", type datetime}, {"PaymentDOS", type datetime}, {"GlAcctGrpName", type text}, {"GlPd", Int64.Type}, {"GlYear", Int64.Type}, {"ItemName", type text}, {"ItemDescription", type text}, {"City", type text}, {"StateName", type text}, {"Zip", Int64.Type}, {"PmtKey", Int64.Type}, {"PatientBranch", type text}, {"TherapyName", type text}, {"TherapyType", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: 13ae0b3d-dd47-487b-9e90-5b12dfbb3944
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

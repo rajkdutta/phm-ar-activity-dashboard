@@ -1,0 +1,26 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-CA
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["_Source_AR_Activity","DimPayor","DimProduct","DimPatient","FactARTransactions","DimInvoice","DimDate"]
+
+annotation __TEdtr = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimPayor
+ref table DimProduct
+ref table DimPatient
+ref table FactARTransactions
+ref table DimInvoice
+ref table DimDate
+ref table _Measures
+
+ref cultureInfo en-US
+

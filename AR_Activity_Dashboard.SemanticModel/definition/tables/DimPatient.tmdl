@@ -1,0 +1,62 @@
+table DimPatient
+	lineageTag: 22205db2-610e-443d-b11c-44387be4748d
+
+	column PtKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 5bba1ebf-f27a-461d-9c95-010b60eaa11d
+		summarizeBy: none
+		sourceColumn: PtKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 1ec4579b-9ed1-4d4c-9075-2b6829df9073
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column StateName
+		dataType: string
+		lineageTag: 3d34bb71-18ee-4cd1-90a9-7e9dd044a1df
+		summarizeBy: none
+		sourceColumn: StateName
+
+		annotation SummarizationSetBy = Automatic
+
+	column PtID
+		dataType: int64
+		formatString: 0
+		lineageTag: cdd113ce-542d-46d1-aa9c-848640c15bbb
+		summarizeBy: none
+		sourceColumn: PtID
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceSK
+		dataType: int64
+		formatString: 0
+		lineageTag: 3406cfd2-c850-4367-aa25-5a77bead2145
+		summarizeBy: none
+		sourceColumn: InvoiceSK
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimPatient = m
+		mode: import
+		source =
+				let
+				    Source = _Source_AR_Activity,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"PtKey", "City", "StateName", "PtID"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns", {"PtKey"}),
+				    #"Added Index" = Table.AddIndexColumn(#"Removed Duplicates", "Index", 1, 1, Int64.Type),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Index",{{"Index", "InvoiceSK"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
